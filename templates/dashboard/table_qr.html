@@ -1,0 +1,64 @@
+
+{% extends "dashboard/base.html" %}
+
+{% block title %}Mã QR bàn {{ table.table_number }} | Góc Cafe{% endblock %}
+{% block breadcrumb %}Quản lý bàn / Mã QR{% endblock %}
+{% block heading %}Mã QR gọi món{% endblock %}
+{% block subtitle %}Khách hàng quét mã để xem menu và đặt món{% endblock %}
+
+{% block content %}
+
+<section class="qr-container">
+    <span class="eyebrow">GÓC CAFE</span>
+
+    <h2>Bàn {{ table.table_number }}</h2>
+
+    <p>
+        {{ table.name|default:"Quét mã QR để gọi món tại bàn" }}
+    </p>
+
+    <img
+        src="data:image/png;base64,{{ qr_code }}"
+        alt="Mã QR bàn {{ table.table_number }}"
+        class="qr-image"
+    >
+
+    <div class="qr-url">
+        {{ menu_url }}
+    </div>
+
+    <div class="table-actions" style="justify-content:center; margin-top:20px;">
+        <button type="button"
+                class="add-product-btn"
+                onclick="window.print()">
+            In mã QR
+        </button>
+
+        <a href="{% url 'dashboard_tables' %}" class="btn-table">
+            Quay lại danh sách bàn
+        </a>
+    </div>
+</section>
+
+<style>
+@media print {
+    .sidebar,
+    .topbar,
+    .dashboard-footer,
+    .table-actions {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .qr-container {
+        box-shadow: none;
+        border: none;
+    }
+}
+</style>
+
+{% endblock %}

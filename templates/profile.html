@@ -1,0 +1,412 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Hồ sơ thành viên | Góc Cafe{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<style>
+    /* CSS PROFILE VIẾT TRỰC TIẾP TẠI ĐÂY */
+
+    .profile-page {
+        width: 100%;
+        min-height: 100vh;
+        padding: 50px 30px;
+        background: #f8f5ef;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+    .profile-page .profile-header {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .profile-page .profile-card {
+        width: 100%;
+        max-width: 650px;
+        margin: auto;
+        padding: 35px;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+    .profile-page .profile-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .profile-page .avatar-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .profile-page .profile-details {
+        width: 100%;
+        max-width: 480px;
+        margin: auto;
+    }
+
+    .profile-page .profile-details p {
+        padding: 13px 5px;
+        border-bottom: 1px solid #eee;
+        font-size: 14px;
+    }
+
+    .profile-page .profile-qr-section {
+        width: 100%;
+        max-width: 480px;
+        margin: 25px auto;
+        padding: 25px;
+        text-align: center;
+        background: #faf7f2;
+        border: 1px solid #eadfce;
+        border-radius: 14px;
+        box-sizing: border-box;
+    }
+
+    .profile-page .profile-qr-image {
+        width: 180px;
+        height: 180px;
+        margin: 20px auto;
+        padding: 10px;
+        background: white;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+
+    .profile-page .profile-qr-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .profile-page .order-history {
+        width: 100%;
+        max-width: 1100px;
+        margin: 60px auto 0;
+    }
+
+    .profile-page .order-heading {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .profile-page .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .profile-page .order-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+
+    .profile-page .order-table th {
+        background: #6f4e37;
+        color: white;
+        padding: 16px;
+    }
+
+    .profile-page .order-table td {
+        padding: 16px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .profile-page .logout-button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        background: #8b5e3c;
+        color: white;
+        cursor: pointer;
+    }
+
+    .profile-page .back-home {
+        display: inline-block;
+        margin-top: 30px;
+        text-decoration: none;
+        color: #8b5e3c;
+    }
+
+    @media (max-width: 768px) {
+        .profile-page {
+            padding: 30px 15px;
+        }
+
+        .profile-page .profile-card {
+            padding: 20px;
+        }
+
+        .profile-page .order-table {
+            min-width: 700px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body_block %}
+
+<main class="profile-page">
+
+    <!-- Tiêu đề -->
+    <div class="profile-header">
+        <span class="profile-subtitle">GÓC CAFE • MEMBER</span>
+        <h1>Hồ Sơ Thành Viên</h1>
+        <p>Thông tin tài khoản và hành trình thưởng thức cà phê của bạn.</p>
+    </div>
+
+    <!-- Thông tin cá nhân -->
+    <div class="card profile-card">
+
+        <!-- Ảnh đại diện -->
+        <div class="profile-avatar">
+            {% if user_profile.avatar %}
+                <img src="{{ user_profile.avatar.url }}"
+                     alt="Ảnh đại diện"
+                     class="avatar-image">
+            {% else %}
+                ☕
+            {% endif %}
+        </div>
+
+        <span class="member-badge">♛ Thành viên Góc Cafe</span>
+
+        <h2>
+            {{ request.user.get_full_name|default:request.user.username }}
+        </h2>
+
+        <div class="profile-details">
+
+            <p>
+                <strong>👤 Tên đăng nhập:</strong>
+                {{ request.user.username }}
+            </p>
+
+            <p>
+                <strong>📱 Số điện thoại:</strong>
+                {{ user_profile.phone|default:"Chưa cập nhật" }}
+            </p>
+
+            <p>
+                <strong>📍 Địa chỉ:</strong>
+                {{ user_profile.address|default:"Chưa cập nhật" }}
+            </p>
+
+            <p>
+                <strong>⚧ Giới tính:</strong>
+                {{ user_profile.gender|default:"Chưa cập nhật" }}
+            </p>
+
+            <p>
+                <strong>📅 Ngày tham gia:</strong>
+                {{ request.user.date_joined|date:"d/m/Y" }}
+            </p>
+
+            <p>
+                <strong>🏆 Hạng thành viên:</strong>
+                <span class="member-gold">
+                    Thành viên Góc Cafe
+                </span>
+            </p>
+
+        </div>
+
+        <!-- Mã QR đăng nhập -->
+        <div class="profile-qr-section">
+
+            <div class="qr-heading">
+                <span class="profile-subtitle">QUICK LOGIN</span>
+                <h3>Mã QR đăng nhập</h3>
+                <p>
+                    Sử dụng camera laptop để quét mã QR này
+                    và đăng nhập vào tài khoản Góc Cafe.
+                </p>
+            </div>
+
+            <div class="profile-qr-image">
+                {% if qr_code %}
+                    <img
+                        src="data:image/png;base64,{{ qr_code }}"
+                        alt="Mã QR đăng nhập tài khoản"
+                    >
+                {% else %}
+                    <p>Không thể tạo mã QR.</p>
+                {% endif %}
+            </div>
+
+         <div class="qr-expiry">
+    <i class="bi bi-infinity"></i>
+    Mã QR có hiệu lực lâu dài.
+</div>
+
+<button
+    type="button"
+    class="qr-refresh-btn"
+    onclick="location.reload()">
+    <i class="bi bi-arrow-clockwise"></i>
+    Làm mới trang
+</button>
+
+            <p class="qr-security-note">
+                <i class="bi bi-shield-lock"></i>
+                Không chia sẻ mã QR với người khác.
+            </p>
+
+        </div>
+
+        <!-- Đăng xuất -->
+        <form action="{% url 'logout' %}" method="POST">
+            {% csrf_token %}
+
+            <button type="submit" class="logout-button">
+                <i class="bi bi-box-arrow-right"></i>
+                Đăng xuất
+            </button>
+        </form>
+
+    </div>
+
+    <!-- Lịch sử mua hàng -->
+    <section class="order-history" id="order-history">
+
+        <div class="order-heading">
+            <span class="profile-subtitle">YOUR ORDERS</span>
+            <h2 class="order-title">Lịch Sử Đơn Hàng</h2>
+            <p>Danh sách những đơn hàng bạn đã đặt tại Góc Cafe.</p>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="order-table">
+
+                <thead>
+                    <tr>
+                        <th>Mã Đơn</th>
+                        <th>Ngày Đặt</th>
+                        <th>Chi Tiết Món</th>
+                        <th>Tổng Tiền</th>
+                        <th>Trạng Thái</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for order in orders %}
+
+                    <tr>
+
+                        <td>
+                            <span class="order-code">
+                                #{{ order.order_code }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ order.order_date|date:"d/m/Y H:i" }}
+                        </td>
+
+                        <td>
+                            {% for item in order.items.all %}
+
+                            <div class="order-product">
+                                <span>☕</span>
+                                {{ item.product_name }}
+                                × {{ item.quantity }}
+                            </div>
+
+                            {% endfor %}
+                        </td>
+
+                        <td class="order-price">
+                            {{ order.total_amount|floatformat:0 }} đ
+                        </td>
+
+                        <td>
+
+                            {% if order.status == "completed" %}
+
+                                <span class="status-badge status-success">
+                                    ● Đã giao
+                                </span>
+
+                            {% elif order.status == "shipping" %}
+
+                                <span class="status-badge status-pending">
+                                    ● Đang giao
+                                </span>
+
+                            {% elif order.status == "cancelled" %}
+
+                                <span class="status-badge status-cancelled">
+                                    ● Đã hủy
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-badge status-processing">
+                                    ● Đang xử lý
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="empty-orders">
+
+                            <div class="empty-icon">☕</div>
+
+                            <h3>Bạn chưa có đơn hàng nào</h3>
+
+                            <p>
+                                Hãy khám phá thực đơn và chọn món yêu thích nhé!
+                            </p>
+
+                            <a href="{% url 'menu' %}" class="menu-button">
+                                Khám phá thực đơn →
+                            </a>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Quay lại -->
+    <div class="profile-footer">
+        <a href="{% url 'index' %}" class="back-home">
+            ← Quay lại trang chủ
+        </a>
+    </div>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,427 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Không gian bàn | Góc Cafe{% endblock %}
+
+{% block extra_css %}
+<style>
+    .service-page {
+        min-height: 100vh;
+        background: #f8f5ef;
+        padding: 50px 7%;
+        box-sizing: border-box;
+    }
+
+    .service-header {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .service-subtitle {
+        color: #b18a52;
+        font-size: 12px;
+        letter-spacing: 3px;
+        font-weight: 700;
+    }
+
+    .service-header h1 {
+        font-family: 'Playfair Display', serif;
+        color: #3e2723;
+        font-size: 38px;
+        margin: 12px 0;
+    }
+
+    .service-header p {
+        color: #8b7568;
+        font-size: 15px;
+    }
+
+    /* THỐNG KÊ BÀN */
+    .table-statistics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 35px;
+    }
+
+    .stat-card {
+        background: #fff;
+        padding: 22px;
+        border-radius: 14px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+
+    .stat-card span {
+        display: block;
+        color: #8b7568;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .stat-card h2 {
+        font-size: 28px;
+        margin: 0;
+        color: #4e342e;
+    }
+
+    /* CHÚ THÍCH TRẠNG THÁI */
+    .table-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #705649;
+        font-size: 13px;
+    }
+
+    .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+
+    .dot-available {
+        background: #4b9b68;
+    }
+
+    .dot-occupied {
+        background: #d99a37;
+    }
+
+    .dot-cleaning {
+        background: #9a9a9a;
+    }
+
+    /* DANH SÁCH BÀN */
+    .table-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .cafe-table-card {
+        background: white;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        transition: 0.25s;
+        text-align: center;
+        border: 1px solid #eee6dc;
+    }
+
+    .cafe-table-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .table-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .table-number {
+        font-size: 20px;
+        font-weight: 700;
+        color: #4e342e;
+    }
+
+    .table-status {
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .status-available {
+        color: #267647;
+        background: #e7f5eb;
+    }
+
+    .status-occupied {
+        color: #9b6b1c;
+        background: #fff2d9;
+    }
+
+    .status-cleaning {
+        color: #666;
+        background: #ececec;
+    }
+
+    .table-icon {
+        font-size: 48px;
+        margin: 10px 0;
+    }
+
+    .table-name {
+        color: #735644;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    /* QR */
+    .table-qr {
+        width: 150px;
+        height: 150px;
+        padding: 8px;
+        margin: 15px auto;
+        border: 1px solid #eee5d9;
+        border-radius: 12px;
+        box-sizing: border-box;
+        background: white;
+    }
+
+    .table-qr img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .table-qr-title {
+        color: #8b7568;
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    /* NÚT ORDER */
+    .table-order-button {
+        display: block;
+        width: 100%;
+        padding: 13px;
+        background: #795438;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s;
+        box-sizing: border-box;
+    }
+
+    .table-order-button:hover {
+        background: #4e342e;
+        color: #fff;
+    }
+
+    .table-disabled-button {
+        display: block;
+        width: 100%;
+        padding: 13px;
+        border-radius: 9px;
+        background: #e7e4df;
+        color: #777;
+        font-size: 14px;
+        cursor: not-allowed;
+        box-sizing: border-box;
+    }
+
+    .no-tables {
+        grid-column: 1 / -1;
+        background: #fff;
+        border-radius: 15px;
+        padding: 50px 20px;
+        text-align: center;
+        color: #8b7568;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px) {
+        .table-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .table-statistics {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .service-page {
+            padding: 30px 15px;
+        }
+
+        .service-header h1 {
+            font-size: 29px;
+        }
+
+        .table-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .table-statistics {
+            gap: 10px;
+        }
+
+        .stat-card {
+            padding: 16px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block body_block %}
+
+<main class="service-page">
+
+    <!-- TIÊU ĐỀ -->
+    <section class="service-header">
+        <span class="service-subtitle">GÓC CAFE • TABLE SERVICE</span>
+
+        <h1>Không Gian Của Bạn</h1>
+
+        <p>
+            Chọn bàn, quét QR và thưởng thức những món yêu thích tại Góc Cafe.
+        </p>
+    </section>
+
+    <!-- THỐNG KÊ -->
+    <section class="table-statistics">
+
+        <div class="stat-card">
+            <span>Tổng số bàn</span>
+            <h2>{{ total_tables }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Bàn trống</span>
+            <h2>{{ available_tables }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Đang có khách</span>
+            <h2>{{ occupied_tables }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Chờ dọn</span>
+            <h2>{{ cleaning_tables }}</h2>
+        </div>
+
+    </section>
+
+    <!-- CHÚ THÍCH -->
+    <div class="table-legend">
+
+        <div class="legend-item">
+            <span class="legend-dot dot-available"></span>
+            Bàn trống
+        </div>
+
+        <div class="legend-item">
+            <span class="legend-dot dot-occupied"></span>
+            Đang có khách
+        </div>
+
+        <div class="legend-item">
+            <span class="legend-dot dot-cleaning"></span>
+            Chờ dọn
+        </div>
+
+    </div>
+
+    <!-- DANH SÁCH BÀN -->
+    <section class="table-grid">
+
+        {% for item in tables %}
+
+            {% with table=item.table %}
+
+            <div class="cafe-table-card">
+
+                <div class="table-card-top">
+
+                    <span class="table-number">
+                        Bàn {{ table.table_number }}
+                    </span>
+
+                    {% if table.status == "available" %}
+
+                        <span class="table-status status-available">
+                            ● Bàn trống
+                        </span>
+
+                    {% elif table.status == "occupied" %}
+
+                        <span class="table-status status-occupied">
+                            ● Có khách
+                        </span>
+
+                    {% elif table.status == "cleaning" %}
+
+                        <span class="table-status status-cleaning">
+                            ● Chờ dọn
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="table-icon">
+                    ☕
+                </div>
+
+                <div class="table-name">
+                    {{ table.name|default:"Góc thưởng thức cà phê" }}
+                </div>
+
+                {% if table.status != "cleaning" %}
+
+    <div class="table-qr">
+    <img
+        src="data:image/png;base64,{{ item.qr_code }}"
+        alt="QR Order bàn {{ table.table_number }}">
+</div>
+
+                    <div class="table-qr-title">
+                        Quét QR để xem menu và gọi món
+                    </div>
+
+
+
+                {% else %}
+
+                    <div class="table-qr">
+                        <div style="
+                            height:100%;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            color:#999;
+                            font-size:14px;">
+                            Bàn đang chờ dọn
+                        </div>
+                    </div>
+
+                    <span class="table-disabled-button">
+                        Bàn tạm thời chưa sử dụng
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            {% endwith %}
+
+        {% empty %}
+
+            <div class="no-tables">
+                <h3>Hiện tại quán chưa có bàn nào.</h3>
+                <p>Vui lòng quay lại sau.</p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+{% endblock %}

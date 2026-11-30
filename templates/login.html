@@ -1,0 +1,304 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Đăng nhập | Góc Cafe{% endblock %}
+
+{% block body_block %}
+
+<link rel="stylesheet" href="{% static 'css/user.css' %}">
+
+<div class="auth-container">
+
+    <!-- Hình ảnh bên trái -->
+    <div class="auth-image">
+        <div class="image-overlay">
+            <h1>☕ Góc Cafe</h1>
+            <h2>Hương vị của sự thư giãn</h2>
+            <p>
+                Một tách cà phê ngon, một ngày trọn vẹn.
+                Hãy đăng nhập để khám phá thế giới cà phê của chúng tôi.
+            </p>
+        </div>
+    </div>
+
+    <!-- Form đăng nhập -->
+    <div class="auth-form-container">
+        <div class="auth-form">
+
+            <div class="auth-heading">
+                <span class="coffee-icon">☕</span>
+                <h2>Chào mừng trở lại!</h2>
+                <p>Đăng nhập vào tài khoản Góc Cafe của bạn</p>
+            </div>
+
+            <!-- Thông báo -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="auth-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Đăng nhập bằng tài khoản -->
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Tên đăng nhập</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Nhập tên đăng nhập"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Mật khẩu</label>
+
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Nhập mật khẩu"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            onclick="togglePassword()"
+                        >
+                            Hiện
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" name="remember">
+                        Ghi nhớ đăng nhập
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    ĐĂNG NHẬP
+                </button>
+            </form>
+
+            <!-- Đăng nhập bằng QR -->
+            <div class="qr-camera-section">
+
+                <div class="auth-divider">
+                    <span>Hoặc đăng nhập bằng QR</span>
+                </div>
+
+                <div class="qr-camera-heading">
+                    <h3>Quét mã QR tài khoản</h3>
+
+                    <p>
+                        Mở Góc Cafe trên điện thoại, vào hồ sơ cá nhân
+                        và đưa mã QR trước camera laptop.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="start-qr-camera"
+                    class="qr-camera-btn"
+                >
+                    <i class="bi bi-camera"></i>
+                    Bật camera laptop
+                </button>
+
+                <div id="qr-reader"></div>
+
+                <p id="qr-status" aria-live="polite">
+                    Camera chưa được bật.
+                </p>
+
+            </div>
+
+            <!-- Đăng ký -->
+            <p class="register-link">
+                Bạn chưa có tài khoản?
+                <a href="{% url 'register' %}">Đăng ký ngay</a>
+            </p>
+
+            <a href="{% url 'index' %}" class="back-home">
+                ← Quay lại trang chủ
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<!-- Thư viện quét mã QR -->
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+    // Hiện / ẩn mật khẩu
+    function togglePassword() {
+        const password = document.getElementById("password");
+        const button = document.querySelector(".toggle-password");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Ẩn";
+        } else {
+            password.type = "password";
+            button.textContent = "Hiện";
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const startButton = document.getElementById("start-qr-camera");
+        const statusText = document.getElementById("qr-status");
+
+        let scanner = null;
+        let isProcessing = false;
+
+        // Lấy CSRF token từ cookie
+        function getCookie(name) {
+            let cookieValue = null;
+
+            if (document.cookie && document.cookie !== "") {
+                const cookies = document.cookie.split(";");
+
+                for (let cookie of cookies) {
+                    cookie = cookie.trim();
+
+                    if (cookie.startsWith(name + "=")) {
+                        cookieValue = decodeURIComponent(
+                            cookie.substring(name.length + 1)
+                        );
+                        break;
+                    }
+                }
+            }
+
+            return cookieValue;
+        }
+
+        // Xác minh mã QR với Django
+        async function verifyQR(token) {
+
+            if (isProcessing) return;
+
+            isProcessing = true;
+            startButton.disabled = true;
+
+            statusText.textContent = "Đang xác minh mã QR...";
+
+            try {
+
+                if (scanner) {
+                    await scanner.stop();
+                }
+
+                const formData = new FormData();
+                formData.append("token", token);
+
+                const response = await fetch("{% url 'qr_login' %}", {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": document.querySelector(
+    'input[name="csrfmiddlewaretoken"]'
+).value
+                    },
+                    body: formData,
+                    credentials: "same-origin"
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+
+                    statusText.textContent =
+                        "Đăng nhập thành công! Đang chuyển trang...";
+
+                    window.location.href = result.redirect_url;
+
+                } else {
+
+                    statusText.textContent = result.message;
+
+                    isProcessing = false;
+                    startButton.disabled = false;
+                    startButton.textContent = "Quét lại mã QR";
+                }
+
+            } catch (error) {
+
+                console.error("QR login error:", error);
+
+                statusText.textContent =
+                    "Không thể xác minh mã QR. Vui lòng thử lại.";
+
+                isProcessing = false;
+                startButton.disabled = false;
+                startButton.textContent = "Quét lại mã QR";
+            }
+        }
+
+        // Bật camera laptop
+        startButton.addEventListener("click", async function () {
+
+            if (typeof Html5Qrcode === "undefined") {
+
+                statusText.textContent =
+                    "Không tải được thư viện quét QR. Hãy kiểm tra Internet.";
+
+                return;
+            }
+
+            try {
+
+                startButton.disabled = true;
+                statusText.textContent = "Đang khởi động camera...";
+
+                scanner = new Html5Qrcode("qr-reader");
+
+                await scanner.start(
+                    { facingMode: "user" },
+                    {
+                        fps: 10,
+                        qrbox: {
+                            width: 250,
+                            height: 250
+                        }
+                    },
+                    function(decodedText) {
+                        verifyQR(decodedText);
+                    },
+                    function(errorMessage) {
+                        // Bỏ qua lỗi đọc QR ở từng khung hình.
+                    }
+                );
+
+                statusText.textContent =
+                    "Camera đang hoạt động. Hãy đưa mã QR trước camera.";
+
+                startButton.textContent = "Camera đang bật";
+
+            } catch (error) {
+
+                console.error("Camera error:", error);
+
+                statusText.textContent =
+                    "Không thể mở camera. Hãy kiểm tra quyền truy cập camera.";
+
+                startButton.disabled = false;
+                startButton.textContent = "Thử bật camera lại";
+            }
+        });
+
+    });
+</script>
+
+{% endblock %}

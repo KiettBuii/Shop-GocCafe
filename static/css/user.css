@@ -1,0 +1,3726 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --brown: #39251c;
+    --dark-brown: #241710;
+    --coffee: #79543a;
+    --caramel: #b78351;
+    --cream: #f6f0e7;
+    --white: #fff;
+    --gray: #8c8179;
+    --border: #e9e0d6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--brown);
+    background: var(--cream);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.coffee-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.coffee-logo span {
+    color: var(--caramel);
+}
+
+/* AUTH PAGES */
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 48% 52%;
+    background: white;
+}
+
+.coffee-cover {
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, rgba(35,22,15,.85),
+        rgba(70,42,26,.65)),
+        linear-gradient(45deg, #241710, #79543a);
+}
+
+.coffee-cover::after {
+    content: "☕";
+    position: absolute;
+    right: -40px;
+    bottom: 70px;
+    font-size: 280px;
+    opacity: .10;
+    transform: rotate(-15deg);
+}
+
+.register-cover {
+    background:
+        linear-gradient(135deg, rgba(35,22,15,.85),
+        rgba(90,55,33,.7)),
+        linear-gradient(45deg, #39251c, #9b704b);
+}
+
+.cover-text {
+    position: relative;
+    z-index: 1;
+}
+
+.cover-text > span,
+.form-title > span,
+.section-heading span,
+.account-heading > span {
+    color: var(--caramel);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.cover-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 4vw, 58px);
+    line-height: 1.2;
+    margin: 22px 0;
+}
+
+.cover-text p {
+    max-width: 350px;
+    line-height: 1.8;
+    color: #e3d6c9;
+}
+
+.cover-bottom {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #d3b69c;
+}
+
+.auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 35px;
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 420px;
+}
+
+.back-home {
+    display: inline-block;
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 55px;
+}
+
+.back-home:hover {
+    color: var(--caramel);
+}
+
+.form-title {
+    margin-bottom: 30px;
+}
+
+.form-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin: 13px 0;
+}
+
+.form-title p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.auth-form form > label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.auth-form form > input {
+    width: 100%;
+    height: 49px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #fffdfa;
+    padding: 0 14px;
+    margin-bottom: 19px;
+    outline: none;
+}
+
+.auth-form form > input:focus {
+    border-color: var(--caramel);
+}
+
+.form-extra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin: 0 0 25px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.form-extra a,
+.form-footer a {
+    color: var(--caramel);
+    font-weight: 700;
+}
+
+.coffee-btn {
+    width: 100%;
+    height: 50px;
+    border: none;
+    background: var(--brown);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+    border-radius: 4px;
+}
+
+.coffee-btn:hover {
+    background: var(--caramel);
+}
+
+.form-footer {
+    text-align: center;
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 27px;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 9px;
+    color: #aaa;
+    letter-spacing: 1px;
+    margin-top: 55px;
+}
+
+.alert {
+    background: #f8e9dc;
+    color: #854c2b;
+    padding: 12px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    border-radius: 4px;
+}
+
+/* PROFILE */
+
+.profile-body {
+    background: #f8f5ef;
+    min-height: 100vh;
+}
+
+.coffee-header {
+    height: 80px;
+    background: var(--dark-brown);
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.coffee-header nav {
+    display: flex;
+    gap: 35px;
+    color: #eee0d2;
+    font-size: 13px;
+}
+
+.coffee-header nav a:hover {
+    color: var(--caramel);
+}
+
+.header-logout {
+    border: 1px solid var(--caramel);
+    padding: 11px 20px;
+    color: #e5c3a2;
+    font-size: 12px;
+}
+
+.account-container {
+    max-width: 1200px;
+    margin: 55px auto;
+    padding: 0 25px;
+}
+
+.account-heading {
+    margin-bottom: 35px;
+}
+
+.account-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.account-heading p {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.account-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.account-sidebar,
+.account-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 28px;
+}
+
+.account-sidebar {
+    text-align: center;
+}
+
+.customer-avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 15px;
+    background: var(--brown);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+}
+
+.account-sidebar h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.account-sidebar > p {
+    color: var(--gray);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.account-menu {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-top: 30px;
+}
+
+.account-menu a {
+    padding: 17px 5px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    transition: .2s;
+}
+
+.account-menu a span {
+    color: var(--caramel);
+    margin-right: 12px;
+}
+
+.account-menu a:hover,
+.account-menu a.selected {
+    color: var(--caramel);
+}
+
+.account-content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.section-heading h2,
+.account-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.account-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.account-fields label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.account-fields input {
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--border);
+    padding: 0 12px;
+    outline: none;
+    border-radius: 3px;
+}
+
+.account-fields input:focus {
+    border-color: var(--caramel);
+}
+
+.account-fields input:disabled {
+    background: #f5f2ed;
+    color: var(--gray);
+}
+
+.save-btn {
+    width: auto;
+    padding: 0 25px;
+    margin-top: 25px;
+}
+
+.order-link,
+.security-link {
+    color: var(--caramel);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.empty-orders {
+    padding: 35px 10px;
+    text-align: center;
+    background: #faf8f4;
+}
+
+.coffee-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.empty-orders h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+}
+
+.empty-orders p,
+.account-card > p {
+    font-size: 12px;
+    color: var(--gray);
+    margin-bottom: 20px;
+}
+
+.order-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    padding: 0 25px;
+    margin-top: 10px;
+}
+
+.security-link {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.coffee-footer {
+    text-align: center;
+    background: var(--dark-brown);
+    color: #c8b5a3;
+    padding: 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+
+    .coffee-cover {
+        min-height: 300px;
+        padding: 30px;
+    }
+
+    .cover-text h1 {
+        font-size: 37px;
+    }
+
+    .cover-bottom {
+        display: none;
+    }
+
+    .auth-section {
+        padding: 40px 25px;
+    }
+
+    .back-home {
+        margin-bottom: 30px;
+    }
+
+    .account-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .coffee-header {
+        padding: 20px;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .coffee-header nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 500px) {
+    .account-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .account-heading h1 {
+        font-size: 28px;
+    }
+
+    .account-card,
+    .account-sidebar {
+        padding: 20px;
+    }
+}
+/* ==============================
+   GÓC CAFE - LOGIN PAGE
+============================== */
+
+.auth-container {
+    min-height: 85vh;
+    display: flex;
+    max-width: 1200px;
+    margin: 50px auto;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Hình ảnh bên trái */
+
+.auth-image {
+    flex: 1;
+    min-height: 650px;
+    background:
+        linear-gradient(
+            rgba(45, 28, 18, 0.55),
+            rgba(45, 28, 18, 0.75)
+        ),
+        url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200")
+        center/cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    color: #fff;
+}
+
+.image-overlay {
+    max-width: 430px;
+}
+
+.image-overlay h1 {
+    font-size: 42px;
+    color: #f3c78a;
+    margin-bottom: 25px;
+}
+
+.image-overlay h2 {
+    font-size: 34px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.image-overlay p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #eee0d2;
+}
+
+/* Form bên phải */
+
+.auth-form-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px;
+    background: #fffaf4;
+}
+
+.auth-form {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Tiêu đề */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.coffee-icon {
+    font-size: 45px;
+}
+
+.auth-heading h2 {
+    color: #4b2e20;
+    font-size: 29px;
+    margin: 15px 0 10px;
+}
+
+.auth-heading p {
+    color: #927b6b;
+    font-size: 14px;
+}
+
+/* Input */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #4b2e20;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    height: 50px;
+    padding: 0 15px;
+    border: 1px solid #e1d3c5;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    font-size: 14px;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #a66b43;
+    box-shadow: 0 0 0 3px rgba(166, 107, 67, 0.12);
+}
+
+/* Password */
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #95603c;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Ghi nhớ */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0 25px;
+    font-size: 13px;
+    color: #705746;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* Nút đăng nhập */
+
+.btn-login {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 9px;
+    background: #70452c;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: #4b2e20;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(75, 46, 32, 0.2);
+}
+
+/* Đường phân cách */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    margin: 30px 0;
+    color: #ad9a8b;
+    font-size: 13px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e7dcd1;
+}
+
+.auth-divider span {
+    padding: 0 15px;
+}
+
+/* Đăng ký */
+
+.register-link {
+    text-align: center;
+    color: #806d5f;
+    font-size: 14px;
+}
+
+.register-link a {
+    color: #9b6038;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* Quay lại */
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #927b6b;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-home:hover {
+    color: #70452c;
+}
+
+/* Thông báo */
+
+.auth-message {
+    padding: 12px;
+    background: #fce8e5;
+    color: #a33b2b;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .auth-container {
+        margin: 20px 12px;
+        min-height: auto;
+    }
+
+    .auth-image {
+        display: none;
+    }
+
+    .auth-form-container {
+        padding: 40px 25px;
+    }
+}
+
+
+/* =========================================
+   GÓC CAFE - PROFILE PAGE
+========================================= */
+
+:root {
+    --coffee-green: #355344;
+    --coffee-green-dark: #263e31;
+    --coffee-gold: #c99a4b;
+    --coffee-cream: #f8f2e8;
+    --coffee-white: #ffffff;
+    --coffee-text: #49372c;
+    --coffee-muted: #777777;
+    --coffee-border: #eee5d9;
+}
+
+/* Tổng thể */
+
+body {
+    background: var(--coffee-cream);
+    color: var(--coffee-text);
+}
+
+.profile-container {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 35px 20px 60px;
+
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 25px;
+
+    align-items: start;
+}
+
+/* =========================================
+   BANNER
+========================================= */
+
+.profile-hero {
+    min-height: 230px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 40px max(calc((100% - 1250px) / 2), 30px);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(35, 51, 37, 0.93),
+            rgba(35, 51, 37, 0.55)
+        ),
+        linear-gradient(
+            135deg,
+            #6c5138,
+            #263e31
+        );
+
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-hero::after {
+    content: "☕";
+
+    position: absolute;
+    right: 10%;
+    bottom: -60px;
+
+    font-size: 250px;
+    opacity: 0.08;
+
+    pointer-events: none;
+}
+
+.profile-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-subtitle {
+    display: inline-block;
+
+    color: var(--coffee-gold);
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.profile-hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+
+    margin: 0 0 12px;
+    color: #fff;
+}
+
+.profile-hero p {
+    font-size: 16px;
+    color: #eee5d9;
+    margin: 0;
+}
+
+.hero-line {
+    width: 100px;
+    height: 3px;
+
+    background: var(--coffee-gold);
+    margin-top: 22px;
+
+    border-radius: 5px;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.profile-sidebar {
+    background: white;
+
+    border-radius: 20px;
+    padding: 15px;
+
+    box-shadow: 0 8px 30px rgba(69, 49, 30, 0.06);
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 12px;
+
+    color: #555;
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: all 0.25s ease;
+}
+
+.sidebar-link:hover {
+    background: var(--coffee-cream);
+    color: var(--coffee-green);
+
+    transform: translateX(3px);
+}
+
+.sidebar-link.active {
+    background: var(--coffee-green);
+    color: white;
+}
+
+.sidebar-icon {
+    font-size: 19px;
+    width: 25px;
+    text-align: center;
+}
+
+.sidebar-arrow {
+    margin-left: auto;
+    font-size: 22px;
+}
+
+.sidebar-note {
+    position: relative;
+
+    margin-top: 25px;
+    padding: 25px 15px;
+
+    text-align: center;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #f8edda,
+        #fff9ef
+    );
+
+    border: 1px solid #f0e2ca;
+}
+
+.note-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.sidebar-note h3 {
+    font-family: Georgia, serif;
+
+    font-size: 19px;
+    color: var(--coffee-green);
+
+    margin-bottom: 10px;
+}
+
+.sidebar-note p {
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #81684d;
+    margin: 0;
+}
+
+.note-heart {
+    display: block;
+
+    text-align: right;
+    font-size: 30px;
+
+    color: #b7a68a;
+    margin-top: 5px;
+}
+
+/* =========================================
+   PROFILE CARD
+========================================= */
+
+.profile-info-card {
+    background: white;
+
+    border-radius: 20px;
+    padding: 30px;
+
+    box-shadow: 0 8px 30px rgba(69, 49, 30, 0.06);
+
+    scroll-margin-top: 100px;
+}
+
+/* Tiêu đề section */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+
+    background: #f9edcf;
+    color: var(--coffee-gold);
+
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+    font-weight: 700;
+
+    color: var(--coffee-green);
+    margin: 0;
+
+    white-space: nowrap;
+}
+
+.heading-line {
+    flex: 1;
+
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--coffee-gold),
+        transparent
+    );
+}
+
+/* Nội dung */
+
+.profile-info-content {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+
+    align-items: center;
+    gap: 30px;
+}
+
+/* Avatar */
+
+.profile-user {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 15px;
+    text-align: center;
+}
+
+.avatar-circle {
+    width: 135px;
+    height: 135px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #f5e6c9,
+        #fff9ee
+    );
+
+    border: 5px solid #fff;
+    box-shadow: 0 0 0 1px #eee2d0;
+}
+
+.avatar-circle span {
+    font-size: 55px;
+}
+
+.profile-user h3 {
+    color: var(--coffee-green);
+
+    font-size: 22px;
+    font-weight: 700;
+
+    margin: 15px 0 10px;
+}
+
+.member-badge {
+    display: inline-block;
+
+    padding: 7px 20px;
+
+    background: #e8f0df;
+    color: #426a32;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Chi tiết */
+
+.profile-details {
+    border-left: 1px solid var(--coffee-border);
+    padding-left: 30px;
+}
+
+.detail-row {
+    display: grid;
+
+    grid-template-columns: 25px 150px minmax(0, 1fr);
+
+    align-items: center;
+    gap: 12px;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid #f0ebe5;
+}
+
+.detail-icon {
+    font-size: 17px;
+    color: var(--coffee-muted);
+}
+
+.detail-label {
+    color: #777;
+    font-size: 14px;
+}
+
+.detail-value {
+    color: #302a25;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+.member-gold {
+    color: var(--coffee-gold);
+    font-weight: 700;
+}
+
+/* =========================================
+   LOGOUT BUTTON
+========================================= */
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+
+    margin-top: 30px;
+}
+
+.profile-actions form {
+    margin: 0;
+}
+
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-width: 180px;
+
+    padding: 15px 30px;
+
+    background: var(--coffee-green);
+    color: white;
+
+    border: none;
+    border-radius: 50px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 6px 15px rgba(53, 83, 68, 0.2);
+
+    transition: all 0.25s ease;
+}
+
+.logout-button span {
+    font-size: 20px;
+}
+
+.logout-button:hover {
+    background: var(--coffee-green-dark);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 20px rgba(53, 83, 68, 0.25);
+}
+
+/* =========================================
+   ORDER HISTORY
+========================================= */
+
+.order-section {
+    background: white;
+
+    margin-top: 25px;
+    padding: 30px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 8px 30px rgba(69, 49, 30, 0.06);
+
+    scroll-margin-top: 100px;
+}
+
+.order-heading {
+    margin-bottom: 25px;
+}
+
+.order-table-wrapper {
+    overflow-x: auto;
+}
+
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    min-width: 650px;
+}
+
+.order-table thead {
+    background: #f8f4ed;
+}
+
+.order-table th {
+    padding: 15px;
+
+    color: var(--coffee-green);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+.order-table td {
+    padding: 18px 15px;
+
+    border-bottom: 1px solid #f0ebe5;
+
+    font-size: 13px;
+    color: #555;
+}
+
+.order-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.order-table tbody tr:hover {
+    background: #fffcf7;
+}
+
+.order-code {
+    color: var(--coffee-green);
+    font-weight: 700;
+}
+
+.order-product {
+    margin-bottom: 5px;
+    white-space: nowrap;
+}
+
+.order-product span {
+    margin-right: 5px;
+}
+
+.order-price {
+    color: var(--coffee-green) !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Trạng thái đơn */
+
+.status-badge {
+    display: inline-block;
+
+    padding: 7px 12px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.status-success {
+    background: #e7f3e8;
+    color: #3b7d45;
+}
+
+.status-pending {
+    background: #fff1d7;
+    color: #b27b20;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.profile-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 25px 20px 40px;
+
+    color: #8b7053;
+}
+
+.profile-footer p {
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+    font-style: italic;
+
+    margin: 0;
+    text-align: center;
+}
+
+.profile-footer p span {
+    margin: 0 8px;
+    color: var(--coffee-gold);
+}
+
+.footer-line {
+    width: 100px;
+    height: 1px;
+
+    background: #c9b49a;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+
+    .profile-container {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-sidebar {
+        order: 2;
+    }
+
+    .profile-main {
+        order: 1;
+    }
+
+    .profile-info-content {
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .profile-details {
+        padding-left: 20px;
+    }
+
+    .detail-row {
+        grid-template-columns: 25px 120px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .profile-hero {
+        min-height: 190px;
+        padding: 30px 20px;
+    }
+
+    .profile-hero h1 {
+        font-size: 30px;
+    }
+
+    .profile-hero p {
+        font-size: 14px;
+    }
+
+    .profile-container {
+        padding: 20px 12px 40px;
+        gap: 20px;
+    }
+
+    .profile-info-card,
+    .order-section {
+        padding: 20px 15px;
+    }
+
+    .section-heading {
+        gap: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .profile-info-content {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-details {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .detail-row {
+        grid-template-columns: 25px 110px minmax(0, 1fr);
+    }
+
+    .detail-label,
+    .detail-value {
+        font-size: 12px;
+    }
+
+    .profile-footer {
+        gap: 10px;
+    }
+
+    .footer-line {
+        width: 30px;
+    }
+
+    .profile-footer p {
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .detail-row {
+        grid-template-columns: 20px 95px minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .detail-label,
+    .detail-value {
+        font-size: 11px;
+    }
+
+}
+
+/* =========================================
+   GÓC CAFE - PREMIUM MEMBER PROFILE
+========================================= */
+
+:root {
+    --profile-green: #355344;
+    --profile-green-dark: #263e31;
+    --profile-gold: #c99a4b;
+    --profile-cream: #f8f4ed;
+    --profile-brown: #49372c;
+    --profile-muted: #8b8178;
+    --profile-border: #eee5d9;
+    --profile-white: #ffffff;
+}
+
+/* Tổng thể */
+.profile-hero,
+.profile-container,
+.profile-footer {
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.profile-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 25px;
+    background: linear-gradient(120deg, #263e31, #496b50);
+    color: white;
+}
+
+.profile-hero::after {
+    content: "☕";
+    position: absolute;
+    right: 8%;
+    bottom: -65px;
+    font-size: 230px;
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+.profile-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.hero-subtitle {
+    display: inline-block;
+    color: #e4c18a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.profile-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 44px);
+    color: white;
+    margin: 0 0 15px;
+}
+
+.profile-hero p {
+    color: #e6e1d7;
+    font-size: 15px;
+    margin: 0;
+}
+
+.hero-line {
+    width: 75px;
+    height: 3px;
+    background: var(--profile-gold);
+    margin-top: 25px;
+    border-radius: 10px;
+}
+
+/* Bố cục chính */
+.profile-container {
+    max-width: 1250px;
+    margin: 45px auto 65px;
+    padding: 0 25px;
+
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+/* Sidebar */
+.profile-sidebar {
+    position: sticky;
+    top: 25px;
+    background: white;
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid var(--profile-border);
+    box-shadow: 0 10px 35px rgba(50, 40, 25, 0.06);
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 13px;
+    border-radius: 10px;
+
+    color: #665b52;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+.sidebar-link:hover {
+    background: var(--profile-cream);
+    color: var(--profile-green);
+    transform: translateX(3px);
+}
+
+.sidebar-link.active {
+    background: var(--profile-green);
+    color: white;
+}
+
+.sidebar-icon {
+    width: 25px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.sidebar-arrow {
+    margin-left: auto;
+    font-size: 22px;
+}
+
+.sidebar-note {
+    margin-top: 25px;
+    padding: 25px 15px;
+    text-align: center;
+    background: #faf5e9;
+    border: 1px solid #eee1c9;
+    border-radius: 13px;
+}
+
+.note-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.sidebar-note h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: var(--profile-green);
+    margin-bottom: 10px;
+}
+
+.sidebar-note p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #89745c;
+    margin: 0;
+}
+
+.note-heart {
+    display: block;
+    text-align: right;
+    font-size: 25px;
+    color: var(--profile-gold);
+}
+
+/* Thẻ thông tin thành viên */
+.profile-info-card,
+.order-section {
+    background: white;
+    border: 1px solid var(--profile-border);
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 10px 35px rgba(50, 40, 25, 0.05);
+}
+
+.profile-info-card {
+    scroll-margin-top: 100px;
+}
+
+/* Tiêu đề */
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.heading-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8edda;
+    border-radius: 50%;
+    font-size: 19px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    color: var(--profile-green);
+    margin: 0;
+}
+
+.heading-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--profile-gold),
+        transparent
+    );
+}
+
+/* Thông tin */
+.profile-info-content {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 30px;
+    align-items: center;
+}
+
+/* Avatar */
+.profile-user {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+}
+
+.avatar-circle {
+    width: 125px;
+    height: 125px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e9d5b5, #fff8eb);
+    border: 5px solid white;
+    box-shadow: 0 0 0 2px #e9dcc8;
+}
+
+.avatar-circle span {
+    font-size: 50px;
+}
+
+.profile-user h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: var(--profile-green);
+    margin: 18px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.member-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #eaf2e5;
+    color: #4c733f;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Chi tiết tài khoản */
+.profile-details {
+    border-left: 1px solid var(--profile-border);
+    padding-left: 30px;
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 25px 130px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px 0;
+    border-bottom: 1px solid #f0ebe5;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-icon {
+    font-size: 17px;
+}
+
+.detail-label {
+    color: var(--profile-muted);
+    font-size: 13px;
+}
+
+.detail-value {
+    color: var(--profile-brown);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.member-gold {
+    color: var(--profile-gold);
+    font-weight: 700;
+}
+
+/* Nút đăng xuất */
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.profile-actions form {
+    margin: 0;
+}
+
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 175px;
+    padding: 14px 28px;
+
+    background: var(--profile-green);
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    box-shadow: 0 6px 15px rgba(53, 83, 68, 0.15);
+    transition: 0.25s ease;
+}
+
+.logout-button:hover {
+    background: var(--profile-green-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(53, 83, 68, 0.2);
+}
+
+/* Lịch sử đơn hàng */
+.order-section {
+    margin-top: 28px;
+    scroll-margin-top: 100px;
+}
+
+.order-heading {
+    margin-bottom: 25px;
+}
+
+.order-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--profile-border);
+    border-radius: 12px;
+}
+
+.order-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: white;
+}
+
+.order-table thead {
+    background: var(--profile-green);
+}
+
+.order-table th {
+    padding: 17px 15px;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.order-table td {
+    padding: 20px 15px;
+    border-bottom: 1px solid #f0ebe5;
+    color: #665b52;
+    font-size: 13px;
+}
+
+.order-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.order-table tbody tr:hover {
+    background: #faf8f2;
+}
+
+.order-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.order-code {
+    color: var(--profile-green);
+    font-weight: 700;
+}
+
+.order-product {
+    margin-bottom: 5px;
+    white-space: nowrap;
+}
+
+.order-product span {
+    margin-right: 6px;
+}
+
+.order-price {
+    color: var(--profile-green) !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Trạng thái */
+.status-badge {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-success {
+    background: #e7f3e8;
+    color: #3b7d45;
+}
+
+.status-pending {
+    background: #fff1d7;
+    color: #a87820;
+}
+
+/* Footer */
+.profile-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 25px 20px 40px;
+    color: #8b7053;
+}
+
+.profile-footer p {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;
+    margin: 0;
+}
+
+.profile-footer p span {
+    margin: 0 8px;
+    color: var(--profile-gold);
+}
+
+.footer-line {
+    width: 80px;
+    height: 1px;
+    background: #c9b49a;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-sidebar {
+        position: static;
+    }
+
+    .profile-main {
+        min-width: 0;
+    }
+
+    .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .profile-info-content {
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .profile-details {
+        padding-left: 20px;
+    }
+
+    .detail-row {
+        grid-template-columns: 25px 110px minmax(0, 1fr);
+        gap: 8px;
+    }
+}
+
+@media (max-width: 650px) {
+    .profile-hero {
+        padding: 45px 20px;
+    }
+
+    .profile-hero h1 {
+        font-size: 30px;
+    }
+
+    .profile-container {
+        margin: 25px auto 40px;
+        padding: 0 12px;
+        gap: 20px;
+    }
+
+    .profile-info-card,
+    .order-section {
+        padding: 20px 15px;
+    }
+
+    .section-heading {
+        gap: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+        white-space: normal;
+    }
+
+    .profile-info-content {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-details {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .detail-row {
+        grid-template-columns: 22px 105px minmax(0, 1fr);
+        gap: 7px;
+    }
+
+    .detail-label,
+    .detail-value {
+        font-size: 12px;
+    }
+
+    .sidebar-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-footer {
+        gap: 10px;
+    }
+
+    .footer-line {
+        width: 25px;
+    }
+
+    .profile-footer p {
+        font-size: 11px;
+    }
+}
+
+
+
+
+
+/* =========================================
+   GÓC CAFE - MEMBER PROFILE REDESIGN
+========================================= */
+
+:root {
+    --coffee-green: #355344;
+    --coffee-dark: #24392d;
+    --coffee-gold: #c99a4b;
+    --coffee-cream: #f8f4ec;
+    --coffee-white: #ffffff;
+    --coffee-text: #49372c;
+    --coffee-muted: #8b8178;
+    --coffee-border: #eee5d9;
+    --coffee-shadow: 0 10px 35px rgba(54, 43, 31, 0.07);
+}
+
+/* Tổng thể */
+
+body {
+    background: var(--coffee-cream) !important;
+    color: var(--coffee-text);
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.profile-hero,
+.profile-container,
+.profile-footer,
+.profile-main,
+.profile-sidebar,
+.profile-info-card,
+.order-section {
+    box-sizing: border-box;
+}
+
+.profile-container {
+    width: min(1200px, 94%);
+    margin: 40px auto 70px;
+    padding: 0;
+
+    display: grid !important;
+    grid-template-columns: 270px minmax(0, 1fr) !important;
+    gap: 30px;
+    align-items: start;
+}
+
+/* =========================================
+   BANNER
+========================================= */
+
+.profile-hero {
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+
+    padding: 50px max(calc((100% - 1200px) / 2), 5%);
+
+    background:
+        radial-gradient(
+            circle at 85% 50%,
+            rgba(201, 154, 75, 0.18),
+            transparent 30%
+        ),
+        linear-gradient(
+            120deg,
+            #24392d,
+            #355344 65%,
+            #526d53
+        ) !important;
+
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-hero::after {
+    content: "☕";
+    position: absolute;
+    right: 8%;
+    bottom: -65px;
+    font-size: 260px;
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+.profile-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-subtitle {
+    display: inline-block;
+    color: #e4bd76 !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.profile-hero h1 {
+    color: white !important;
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 700;
+    margin: 0 0 15px;
+}
+
+.profile-hero p {
+    color: #e0e8df !important;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.hero-line {
+    width: 75px;
+    height: 4px;
+    background: var(--coffee-gold);
+    border-radius: 5px;
+    margin-top: 25px;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.profile-sidebar {
+    background: white;
+    border: 1px solid var(--coffee-border);
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: var(--coffee-shadow);
+
+    position: sticky;
+    top: 25px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 13px;
+    border-radius: 10px;
+
+    color: #6b6259 !important;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+.sidebar-link:hover {
+    background: #f5f1e8;
+    color: var(--coffee-green) !important;
+    transform: translateX(3px);
+}
+
+.sidebar-link.active {
+    background: var(--coffee-green) !important;
+    color: white !important;
+}
+
+.sidebar-icon {
+    width: 25px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.sidebar-arrow {
+    margin-left: auto;
+    font-size: 22px;
+}
+
+.sidebar-note {
+    margin-top: 25px;
+    padding: 25px 16px;
+
+    text-align: center;
+    border-radius: 13px;
+
+    background: linear-gradient(135deg, #f7ecd7, #fffaf1);
+    border: 1px solid #eee0c7;
+}
+
+.note-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.sidebar-note h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    color: var(--coffee-green);
+    margin: 0 0 12px;
+}
+
+.sidebar-note p {
+    color: #85715b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.note-heart {
+    display: block;
+    text-align: right;
+    font-size: 25px;
+    color: var(--coffee-gold);
+    margin-top: 10px;
+}
+
+/* =========================================
+   THÔNG TIN THÀNH VIÊN
+========================================= */
+
+.profile-info-card {
+    background: white;
+    border: 1px solid var(--coffee-border);
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: var(--coffee-shadow);
+    scroll-margin-top: 100px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.heading-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f6ecd7;
+    color: var(--coffee-gold);
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    color: var(--coffee-green);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.heading-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--coffee-gold),
+        transparent
+    );
+}
+
+/* Nội dung thông tin */
+
+.profile-info-content {
+    display: grid !important;
+    grid-template-columns: 200px minmax(0, 1fr) !important;
+    align-items: center;
+    gap: 25px;
+}
+
+.profile-user {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 15px 5px;
+}
+
+.avatar-circle {
+    width: 120px;
+    height: 120px;
+    min-width: 120px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e8d5b5, #fff8eb);
+    border: 5px solid white;
+    box-shadow: 0 0 0 2px #e8dcc9;
+}
+
+.avatar-circle span {
+    font-size: 48px;
+}
+
+.profile-user h3 {
+    color: var(--coffee-green);
+    font-size: 21px;
+    font-weight: 700;
+    margin: 18px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.member-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: #e8f0e5;
+    color: #426a45;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Chi tiết tài khoản */
+
+.profile-details {
+    border-left: 1px solid var(--coffee-border);
+    padding-left: 25px;
+}
+
+.detail-row {
+    display: grid !important;
+    grid-template-columns: 28px 125px minmax(0, 1fr) !important;
+    align-items: center;
+    gap: 10px;
+
+    padding: 17px 0;
+    border-bottom: 1px solid #f0ebe5;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-icon {
+    font-size: 17px;
+    text-align: center;
+}
+
+.detail-label {
+    color: var(--coffee-muted);
+    font-size: 13px;
+}
+
+.detail-value {
+    color: #332c25;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.member-gold {
+    color: #b68a3e !important;
+}
+
+/* =========================================
+   ĐĂNG XUẤT
+========================================= */
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+}
+
+.profile-actions form {
+    margin: 0;
+}
+
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 25px;
+    min-width: 150px;
+
+    background: var(--coffee-green);
+    color: white !important;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.logout-button:hover {
+    background: var(--coffee-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(53, 83, 68, 0.2);
+}
+
+/* =========================================
+   LỊCH SỬ ĐƠN HÀNG
+========================================= */
+
+.order-section {
+    background: white;
+    margin-top: 25px;
+    padding: 32px;
+
+    border: 1px solid var(--coffee-border);
+    border-radius: 18px;
+    box-shadow: var(--coffee-shadow);
+
+    scroll-margin-top: 100px;
+}
+
+.order-heading {
+    margin-bottom: 25px;
+}
+
+.order-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--coffee-border);
+    border-radius: 12px;
+}
+
+.order-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    margin: 0;
+}
+
+.order-table thead {
+    background: var(--coffee-green) !important;
+}
+
+.order-table th {
+    padding: 17px 15px;
+    color: white !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.order-table td {
+    padding: 20px 15px;
+    border-bottom: 1px solid var(--coffee-border);
+    color: #62584e;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.order-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.order-table tbody tr:hover {
+    background: #fcfaf5 !important;
+}
+
+.order-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.order-code {
+    color: var(--coffee-green);
+    font-weight: 700;
+}
+
+.order-product {
+    margin-bottom: 6px;
+    white-space: nowrap;
+}
+
+.order-product:last-child {
+    margin-bottom: 0;
+}
+
+.order-product span {
+    margin-right: 7px;
+}
+
+.order-price {
+    color: var(--coffee-green) !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Trạng thái đơn hàng */
+
+.status-badge {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-success {
+    background: #e6f3e7 !important;
+    color: #377846 !important;
+}
+
+.status-pending {
+    background: #fff1d6 !important;
+    color: #a97822 !important;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.profile-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 30px 20px 45px;
+    color: #8b7053;
+}
+
+.profile-footer p {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;
+    margin: 0;
+}
+
+.profile-footer p span {
+    margin: 0 8px;
+    color: var(--coffee-gold);
+}
+
+.footer-line {
+    width: 75px;
+    height: 1px;
+    background: #c9b49a;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+    .profile-container {
+        grid-template-columns: 1fr !important;
+        width: 92%;
+    }
+
+    .profile-sidebar {
+        position: static;
+        order: 2;
+    }
+
+    .profile-main {
+        order: 1;
+        min-width: 0;
+    }
+
+    .profile-info-content {
+        grid-template-columns: 180px minmax(0, 1fr) !important;
+    }
+
+    .profile-details {
+        padding-left: 20px;
+    }
+
+    .detail-row {
+        grid-template-columns: 25px 110px minmax(0, 1fr) !important;
+    }
+}
+
+@media (max-width: 650px) {
+    .profile-hero {
+        min-height: 210px;
+        padding: 35px 6%;
+    }
+
+    .profile-hero h1 {
+        font-size: 30px;
+    }
+
+    .profile-hero p {
+        font-size: 13px;
+    }
+
+    .profile-container {
+        width: 94%;
+        margin: 25px auto 40px;
+        gap: 20px;
+    }
+
+    .profile-info-card,
+    .order-section {
+        padding: 22px 16px;
+    }
+
+    .section-heading {
+        gap: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+        white-space: normal;
+    }
+
+    .heading-icon {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+    }
+
+    .profile-info-content {
+        grid-template-columns: 1fr !important;
+        gap: 15px;
+    }
+
+    .profile-details {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .detail-row {
+        grid-template-columns: 25px 100px minmax(0, 1fr) !important;
+        gap: 7px;
+    }
+
+    .detail-label,
+    .detail-value {
+        font-size: 12px;
+    }
+
+    .profile-actions {
+        justify-content: center;
+    }
+
+    .profile-footer {
+        gap: 10px;
+    }
+
+    .footer-line {
+        width: 25px;
+    }
+
+    .profile-footer p {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .detail-row {
+        grid-template-columns: 20px 85px minmax(0, 1fr) !important;
+        gap: 5px;
+    }
+
+    .detail-label,
+    .detail-value {
+        font-size: 11px;
+    }
+}
+
+
+/* ===== PROFILE GÓC CAFE ===== */
+
+.profile-container {
+    padding-top: 70px;
+    padding-bottom: 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.profile-subtitle {
+    color: #c99a4a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.profile-header h1 {
+    color: #5b3927;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.profile-header p,
+.order-heading p {
+    color: #8b7564;
+}
+
+/* Thẻ thông tin thành viên */
+
+.profile-card {
+    max-width: 700px;
+    margin: 0 auto 60px;
+    padding: 40px;
+    text-align: center;
+    background: #fff;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(74, 45, 28, 0.08);
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5eadb;
+    border-radius: 50%;
+    font-size: 42px;
+}
+
+.profile-card h2 {
+    color: #5b3927;
+    margin: 15px 0;
+}
+
+.member-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    color: #946b24;
+    background: #fff4d6;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-details {
+    max-width: 420px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.profile-details p {
+    padding: 12px 0;
+    margin: 0;
+    border-bottom: 1px solid #f0e5da;
+    color: #72513d;
+}
+
+.profile-details strong {
+    color: #4b3020;
+}
+
+.member-gold {
+    color: #b88932;
+    font-weight: 600;
+}
+
+.logout-button {
+    padding: 12px 28px;
+    background: #c99a4a;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.logout-button:hover {
+    background: #5b3927;
+    transform: translateY(-2px);
+}
+
+/* Lịch sử đơn hàng */
+
+.order-history {
+    margin-top: 40px;
+}
+
+.order-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.order-title {
+    color: #5b3927;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(74, 45, 28, 0.06);
+}
+
+.order-table thead {
+    background: #6f4e37;
+    color: #fff;
+}
+
+.order-table th,
+.order-table td {
+    padding: 18px 15px;
+    text-align: left;
+}
+
+.order-table tbody tr {
+    border-bottom: 1px solid #eee3d8;
+    transition: 0.2s;
+}
+
+.order-table tbody tr:hover {
+    background: #fffaf4;
+}
+
+.order-code {
+    color: #9a6d31;
+    font-weight: 700;
+}
+
+.order-product {
+    margin: 5px 0;
+    color: #72513d;
+}
+
+.order-price {
+    color: #5b3927;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Trạng thái */
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-success {
+    background: #d9f2e2;
+    color: #237647;
+}
+
+.status-pending {
+    background: #fff0c2;
+    color: #946b00;
+}
+
+.status-processing {
+    background: #e8e5ff;
+    color: #6252a3;
+}
+
+.status-cancelled {
+    background: #ffe0e0;
+    color: #a52d2d;
+}
+
+/* Chưa có đơn hàng */
+
+.empty-orders {
+    text-align: center !important;
+    padding: 50px 20px !important;
+}
+
+.empty-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.empty-orders h3 {
+    color: #5b3927;
+}
+
+.empty-orders p {
+    color: #8b7564;
+}
+
+.menu-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 24px;
+    color: #fff;
+    background: #6f4e37;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.menu-button:hover {
+    background: #c99a4a;
+    color: #fff;
+}
+
+/* Footer */
+
+.profile-footer {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.back-home {
+    color: #9a6d31;
+    text-decoration: none;
+}
+
+.back-home:hover {
+    color: #5b3927;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .profile-container {
+        padding: 40px 15px;
+    }
+
+    .profile-header h1 {
+        font-size: 32px;
+    }
+
+    .profile-card {
+        padding: 25px 18px;
+    }
+
+    .order-title {
+        font-size: 28px;
+    }
+
+    .order-table th,
+    .order-table td {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+
+}
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5eadb;
+    font-size: 40px;
+}
+
+.avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Khu vực đăng nhập QR */
+.qr-login-section {
+    text-align: center;
+    margin: 25px 0;
+    padding: 20px 15px;
+    background: #faf6f0;
+    border: 1px solid #eadfce;
+    border-radius: 12px;
+}
+
+.qr-login-section h3 {
+    color: #79543c;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.qr-login-section p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.qr-code-box {
+    display: inline-flex;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #e5ded4;
+    border-radius: 10px;
+}
+
+.qr-code-image {
+    display: block;
+    width: 190px;
+    height: 190px;
+    object-fit: contain;
+}
+
+.qr-note {
+    display: block;
+    margin-top: 12px;
+    color: #8b735e;
+    font-size: 12px;
+}
+
+/* ==============================
+   QR LOGIN - GOC CAFE
+============================== */
+
+.profile-qr-section {
+    margin: 30px auto;
+    padding: 28px 20px;
+    max-width: 430px;
+    text-align: center;
+    background: #faf6f0;
+    border: 1px solid #eadfce;
+    border-radius: 16px;
+}
+
+.qr-heading h3 {
+    margin: 8px 0;
+    color: #79543c;
+    font-size: 23px;
+}
+
+.qr-heading p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.profile-qr-image {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 18px 0;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #eadfce;
+    border-radius: 12px;
+}
+
+.profile-qr-image img {
+    display: block;
+    width: 210px;
+    height: 210px;
+    object-fit: contain;
+}
+
+.qr-expiry {
+    color: #a16b28;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.qr-refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #79543c;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.qr-refresh-btn:hover {
+    background: #5d3d2b;
+    transform: translateY(-2px);
+}
+
+.qr-security-note {
+    margin-top: 15px;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   QR CAMERA LOGIN - GOC CAFE
+============================== */
+
+.qr-camera-section {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.qr-camera-heading h3 {
+    color: #79543c;
+    font-size: 20px;
+    margin: 12px 0 8px;
+}
+
+.qr-camera-heading p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.qr-camera-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px 0;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #79543c;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.qr-camera-btn:hover {
+    background: #5d3d2b;
+}
+
+.qr-camera-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#qr-reader {
+    width: 100%;
+    max-width: 400px;
+    margin: 15px auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+#qr-reader video {
+    border-radius: 12px;
+}
+
+#qr-status {
+    min-height: 22px;
+    margin: 10px 0;
+    color: #79543c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   FIX LAYOUT PROFILE - GOC CAFE
+========================================= */
+
+/* Khung tổng thể */
+.profile-container {
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 50px auto !important;
+    padding: 0 24px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+
+    box-sizing: border-box;
+}
+
+/* Tiêu đề hồ sơ */
+.profile-container .profile-header {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 35px !important;
+    text-align: center !important;
+}
+
+/* Nội dung tiêu đề */
+.profile-container .profile-header h1 {
+    font-size: 36px !important;
+    line-height: 1.4;
+    margin: 12px 0 !important;
+}
+
+/* Mô tả */
+.profile-container .profile-header p {
+    font-size: 15px !important;
+    line-height: 1.8;
+}
+
+/* Thẻ thông tin thành viên */
+.profile-container .profile-card {
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 0 auto !important;
+    padding: 35px   !important;
+    box-sizing: border-box;
+}
+
+/* Avatar */
+.profile-container .profile-avatar {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 18px;
+}
+
+/* Ảnh avatar */
+.profile-container .avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Thông tin cá nhân */
+.profile-container .profile-details {
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* Các dòng thông tin */
+.profile-container .profile-details p {
+    font-size: 14px !important;
+    line-height: 1.8;
+    padding: 10px 0;
+    margin: 0;
+}
+
+/* Khu vực QR */
+.profile-container .profile-qr-section {
+    width: 100%;
+    margin-top: 30px;
+    padding: 25px 20px;
+    box-sizing: border-box;
+}
+
+/* Tiêu đề QR */
+.profile-container .qr-heading {
+    text-align: center;
+}
+
+/* Ảnh QR */
+.profile-container .profile-qr-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+}
+
+/* QR không bị méo */
+.profile-container .profile-qr-image img {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Nút đăng xuất */
+.profile-container .logout-button {
+    display: block;
+    margin: 25px auto 0;
+}
+
+/* =========================================
+   LỊCH SỬ ĐƠN HÀNG
+========================================= */
+
+.profile-container .order-history {
+    width: 100% !important;
+    max-width: 1100px !important;
+    margin: 70px auto 0 !important;
+    box-sizing: border-box;
+}
+
+/* Tiêu đề đơn hàng */
+.profile-container .order-heading {
+    width: 100%;
+    text-align: center !important;
+    margin-bottom: 30px;
+}
+
+/* Tiêu đề lịch sử */
+.profile-container .order-title {
+    font-size: 30px !important;
+    line-height: 1.5;
+    margin: 12px 0 !important;
+}
+
+/* Khung bảng */
+.profile-container .table-responsive {
+    width: 100% !important;
+    overflow-x: auto;
+    margin: 0 auto;
+}
+
+/* Bảng */
+.profile-container .order-table {
+    width: 100% !important;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+/* Ô bảng */
+.profile-container .order-table th,
+.profile-container .order-table td {
+    padding: 16px 14px !important;
+    font-size: 14px !important;
+    vertical-align: middle;
+}
+
+/* Sản phẩm trong đơn */
+.profile-container .order-product {
+    margin: 5px 0;
+    line-height: 1.6;
+}
+
+/* Chân trang */
+.profile-container .profile-footer {
+    margin: 35px auto 0;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .profile-container {
+        padding: 0 15px !important;
+        margin-top: 30px !important;
+    }
+
+    .profile-container .profile-header h1 {
+        font-size: 28px !important;
+    }
+
+    .profile-container .profile-card {
+        padding: 22px 16px !important;
+    }
+
+    .profile-container .profile-details p {
+        font-size: 13px !important;
+    }
+
+    .profile-container .profile-qr-section {
+        padding: 20px 12px;
+    }
+
+    .profile-container .order-history {
+        margin-top: 45px !important;
+    }
+
+    .profile-container .order-title {
+        font-size: 24px !important;
+    }
+
+    .profile-container .order-table th,
+    .profile-container .order-table td {
+        padding: 12px 10px !important;
+    }
+}
+/* =========================================
+   PROFILE - GÓC CAFE
+========================================= */
+
+.profile-body {
+    background: #f8f5ef;
+    min-height: 100vh;
+}
+
+/* Container chính */
+.profile-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 25px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Tiêu đề */
+.profile-header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.profile-header h1 {
+    font-size: 36px;
+    color: #3e2723;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+}
+
+.profile-header p {
+    color: #8b7568;
+    font-size: 15px;
+}
+
+/* Thẻ thông tin thành viên */
+.profile-card {
+    width: 100%;
+    max-width: 600px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(62, 39, 35, 0.08);
+    text-align: center;
+    margin: 0 auto;
+}
+
+/* Avatar */
+.profile-avatar {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #eee5d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Tên thành viên */
+.profile-card h2 {
+    color: #3e2723;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+/* Badge thành viên */
+.member-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #f5e7c8;
+    color: #795548;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* Thông tin cá nhân */
+.profile-details {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.profile-details p {
+    padding: 14px 0;
+    margin: 0;
+    border-bottom: 1px solid #eee7df;
+    color: #5d4037;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.profile-details p:last-child {
+    border-bottom: none;
+}
+
+/* Nút đăng xuất */
+.logout-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #5d4037;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-button:hover {
+    background: #3e2723;
+    transform: translateY(-2px);
+}
+
+/* Lịch sử đơn hàng */
+.order-history {
+    width: 100%;
+    margin-top: 50px;
+}
+
+.order-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.order-title {
+    font-size: 28px;
+    color: #3e2723;
+    font-family: 'Playfair Display', serif;
+}
+
+/* Bảng đơn hàng */
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(62, 39, 35, 0.05);
+}
+
+.order-table th {
+    background: #5d4037;
+    color: #ffffff;
+    padding: 16px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.order-table td {
+    padding: 16px;
+    border-bottom: 1px solid #eee7df;
+    color: #5d4037;
+    font-size: 14px;
+}
+
+.order-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Footer */
+.profile-footer {
+    width: 100%;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.back-home {
+    color: #795548;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    color: #3e2723;
+}
+
+/* Responsive điện thoại */
+@media (max-width: 768px) {
+
+    .profile-container {
+        padding: 35px 15px 50px;
+    }
+
+    .profile-header h1 {
+        font-size: 28px;
+    }
+
+    .profile-card {
+        padding: 25px 20px;
+    }
+
+    .profile-avatar {
+        width: 90px;
+        height: 90px;
+    }
+
+    .order-title {
+        font-size: 23px;
+    }
+
+    .order-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .order-table th,
+    .order-table td {
+        padding: 12px;
+    }
+}

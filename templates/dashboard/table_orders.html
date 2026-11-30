@@ -1,0 +1,233 @@
+
+{% extends "dashboard/base.html" %}
+
+{% block title %}Đơn gọi món | Góc Cafe{% endblock %}
+{% block breadcrumb %}Đơn gọi món tại bàn{% endblock %}
+{% block heading %}Quản lý đơn gọi món{% endblock %}
+{% block subtitle %}Theo dõi và xử lý đơn hàng khách gọi bằng mã QR{% endblock %}
+
+{% block content %}
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Đơn chờ xác nhận</span>
+            <div class="stat-icon gold">🧾</div>
+        </div>
+        <h2>{{ pending_count }}</h2>
+        <p>Cần xử lý</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Tổng đơn gọi món</span>
+            <div class="stat-icon brown">☕</div>
+        </div>
+        <h2>{{ orders.count }}</h2>
+        <p>Tất cả đơn tại bàn</p>
+    </div>
+</section>
+
+<section class="content-card">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">ĐƠN HÀNG TẠI BÀN</span>
+            <h3>Danh sách đơn gọi món</h3>
+        </div>
+
+        <span class="record-count">
+            {{ pending_count }} đơn đang chờ
+        </span>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Bàn</th>
+                    <th>Thời gian</th>
+                    <th>Món đã gọi</th>
+                    <th>Ghi chú</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <!-- MÃ ĐƠN -->
+                    <td class="order-code">
+                        {{ order.order_code }}
+                    </td>
+
+                    <!-- BÀN -->
+                    <td>
+                        {% if order.table %}
+                            Bàn {{ order.table.table_number }}
+                        {% else %}
+                            Không xác định
+                        {% endif %}
+                    </td>
+
+                    <!-- THỜI GIAN -->
+                    <td>
+                        {{ order.order_date|date:"d/m/Y H:i" }}
+                    </td>
+
+                    <!-- MÓN ĐÃ GỌI -->
+                    <td class="order-items">
+                        {% for item in order.items.all %}
+                            {{ item.product_name }} × {{ item.quantity }}
+                            <br>
+                        {% endfor %}
+                    </td>
+
+                    <!-- GHI CHÚ -->
+                    <td class="order-note">
+                        {{ order.note|default:"Không có ghi chú" }}
+                    </td>
+
+                    <!-- TỔNG TIỀN -->
+                    <td class="money">
+                        {{ order.total_amount|floatformat:0 }} đ
+                    </td>
+
+                    <!-- TRẠNG THÁI -->
+                    <td>
+                        {% if order.status == "pending" %}
+                            <span class="status pending">
+                                Chờ xác nhận
+                            </span>
+
+                        {% elif order.status == "confirmed" %}
+                            <span class="status confirmed">
+                                Đã xác nhận
+                            </span>
+
+                        {% elif order.status == "preparing" %}
+                            <span class="status shipping">
+                                Đang chuẩn bị
+                            </span>
+
+                        {% elif order.status == "served" %}
+                            <span class="status completed">
+                                Đã phục vụ
+                            </span>
+
+                        {% elif order.status == "completed" %}
+                            <span class="status completed">
+                                Hoàn thành
+                            </span>
+
+                        {% elif order.status == "cancelled" %}
+                            <span class="status cancelled">
+                                Đã hủy
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- THAO TÁC -->
+                    <td>
+                        <div class="order-actions">
+
+                            {% if order.status != "completed" and order.status != "cancelled" %}
+
+                                <!-- CẬP NHẬT TRẠNG THÁI -->
+                                <form method="POST"
+                                      action="{% url 'dashboard_table_order_update' order.pk %}"
+                                      class="order-update-form">
+
+                                    {% csrf_token %}
+
+                                    <select name="status" required>
+                                        <option value="">
+                                            Chọn trạng thái
+                                        </option>
+
+                                        <option value="confirmed">
+                                            Xác nhận đơn
+                                        </option>
+
+                                        <option value="preparing">
+                                            Đang chuẩn bị
+                                        </option>
+
+                                        <option value="served">
+                                            Đã phục vụ
+                                        </option>
+
+                                        <option value="cancelled">
+                                            Hủy đơn
+                                        </option>
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn-table">
+                                        Cập nhật
+                                    </button>
+                                </form>
+
+                                <!-- HOÀN TẤT VÀ TRẢ BÀN -->
+                                <form method="POST"
+                                      action="{% url 'dashboard_table_order_update' order.pk %}"
+                                      class="order-complete-form">
+
+                                    {% csrf_token %}
+
+                                    <input type="hidden"
+                                           name="status"
+                                           value="completed">
+
+                                    <button type="submit"
+                                            class="btn-complete-order"
+                                            onclick="return confirm('Xác nhận hoàn tất đơn và trả bàn nếu không còn đơn đang xử lý?')">
+                                        Hoàn tất & trả bàn
+                                    </button>
+                                </form>
+
+                            {% else %}
+
+                                <span class="record-count">
+                                    {% if order.status == "completed" %}
+                                        Đã hoàn tất
+                                    {% else %}
+                                        Đã hủy
+                                    {% endif %}
+                                </span>
+
+                            {% endif %}
+
+                            <!-- XÓA ĐƠN -->
+                            <form method="POST"
+                                  action="{% url 'dashboard_table_order_delete' order.pk %}"
+                                  class="order-delete-form">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="btn-delete-order"
+                                        onclick="return confirm('Bạn có chắc muốn xóa đơn {{ order.order_code }}? Đơn đã xóa sẽ không thể khôi phục.')">
+                                    Xóa đơn
+                                </button>
+                            </form>
+
+                        </div>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="empty">
+                        Chưa có khách hàng nào gọi món tại bàn.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

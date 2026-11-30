@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+{% block body_block %}
+<head>
+    <meta charset="UTF-8">
+    <title>Góc Cafe - Trang Chủ & Review</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+
+
+    <section class="hero">
+        <h1>Thưởng Thức Hương Vị Cafe Đích Thực</h1>
+        <p>Hạt cà phê nguyên chất rang xay mộc mạc mang lại trải nghiệm hoàn hảo.</p>
+        <br>
+        <a href="{% url 'menu' %}" class="btn">Đặt Món Ngay</a>
+    </section>
+
+    <main class="container">
+        <h2 style="text-align: center; margin-top: 3rem;">Khách Hàng Nói Gì Về Chúng Tôi (Reviews)</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Nguyễn Văn A</h3>
+                <p style="color: #f1c40f;">★★★★★</p>
+                <p>"Không gian quán rất chill, đồ uống đậm đà chuẩn vị. Nhân viên phục vụ rất nhiệt tình!"</p>
+            </div>
+            <div class="card">
+                <h3>Trần Thị B</h3>
+                <p style="color: #f1c40f;">★★★★☆</p>
+                <p>"Bạc xỉu ngon xuất sắc, bánh ngọt đi kèm cũng vừa vị. Chắc chắn sẽ quay lại thường xuyên."</p>
+            </div>
+            <div class="card">
+                <h3>Lê Hoàng C</h3>
+                <p style="color: #f1c40f;">★★★★★</p>
+                <p>"Website đặt món siêu nhanh, giao hàng đóng gói rất cẩn thận, ly cafe vẫn còn giữ được độ lạnh."</p>
+            </div>
+        </div>
+    </main>
+
+
+
+</body>
+
+{% endblock %}

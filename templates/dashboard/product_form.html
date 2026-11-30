@@ -1,0 +1,80 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Thêm sản phẩm | Góc Cafe{% endblock %}
+{% block breadcrumb %}Góc Cafe / Sản phẩm / Thêm sản phẩm{% endblock %}
+{% block heading %}Thêm sản phẩm mới{% endblock %}
+{% block subtitle %}Nhập thông tin sản phẩm vào cửa hàng{% endblock %}
+
+{% block content %}
+
+<div class="product-form-container">
+
+    <div class="product-form-card">
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Mã sản phẩm</label>
+                    {{ form.product_id }}
+                </div>
+
+                <div class="form-group">
+                    <label>Tên sản phẩm</label>
+                    {{ form.name }}
+                </div>
+
+                <div class="form-group">
+                    <label>Thương hiệu</label>
+                    {{ form.brand }}
+                </div>
+
+                <div class="form-group">
+                    <label>Giá bán</label>
+                    {{ form.price }}
+                </div>
+
+                <div class="form-group">
+                    <label>Số lượng</label>
+                    {{ form.quantity }}
+                </div>
+
+                <div class="form-group">
+                    <label>Danh mục</label>
+                    {{ form.category }}
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Hình ảnh sản phẩm</label>
+                    {{ form.image }}
+        </
+        </div>
+
+                <div class="form-group full-width">
+                    <label>Mô tả sản phẩm</label>
+                    {{ form.description }}
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a href="{% url 'dashboard_products' %}" class="btn-cancel">
+                    Hủy
+                </a>
+
+                <button type="submit" class="btn-submit">
+                    + Thêm sản phẩm
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

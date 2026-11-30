@@ -1,0 +1,212 @@
+
+{% extends "dashboard/base.html" %}
+{% load static %}
+
+{% block title %}Sản phẩm | Góc Cafe{% endblock %}
+{% block breadcrumb %}Sản phẩm{% endblock %}
+{% block heading %}Quản lý sản phẩm{% endblock %}
+{% block subtitle %}Quản lý danh sách sản phẩm, giá bán và trạng thái kinh doanh{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/sanpham.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="product-page">
+
+    <!-- ACTION BAR -->
+    <div class="product-action-bar">
+        <div class="product-description">
+            <h2>Danh sách sản phẩm</h2>
+            <p>Danh sách tất cả sản phẩm hiện có tại Góc Cafe</p>
+        </div>
+
+       <a href="{% url 'dashboard_product_add' %}" class="btn-add-product">
+    <i class="fas fa-plus"></i>
+    Thêm sản phẩm
+</a>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="product-stat-cards">
+
+        <div class="product-stat-card">
+            <div class="stat-card-icon icon-coffee">☕</div>
+            <div class="stat-card-content">
+                <span>Tổng sản phẩm</span>
+                <h3>{{ products.count }}</h3>
+                <small>Sản phẩm trong cửa hàng</small>
+            </div>
+        </div>
+
+        <div class="product-stat-card">
+            <div class="stat-card-icon icon-green">✓</div>
+            <div class="stat-card-content">
+                <span>Đang kinh doanh</span>
+                <h3>{{ active_products_count|default:"0" }}</h3>
+                <small>Được phép đặt món</small>
+            </div>
+        </div>
+
+        <div class="product-stat-card">
+            <div class="stat-card-icon icon-orange">◷</div>
+            <div class="stat-card-content">
+                <span>Ngừng bán</span>
+                <h3>{{ inactive_products_count|default:"0" }}</h3>
+                <small>Đang tạm ngưng</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TABLE CONTAINER -->
+    <div class="product-content-card">
+
+        <div class="product-toolbar">
+
+            <div class="toolbar-title">
+                <h3>Sản phẩm cửa hàng</h3>
+                <span>Thông tin chi tiết sản phẩm</span>
+            </div>
+
+            <div class="product-search-box">
+                <span class="search-icon">⌕</span>
+                <input type="text"
+                       id="productSearch"
+                       placeholder="Tìm kiếm sản phẩm...">
+            </div>
+
+        </div>
+
+        <div class="product-table-wrapper">
+
+            <table class="product-management-table">
+
+                <thead>
+                    <tr>
+                        <th>SẢN PHẨ</th>
+                        <th>GIÁ BÁN</th>
+                        <th>DANH MỤC</th>
+                        <th>TRẠNG THÁI</th>
+                        <th>THAO TÁC</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productTableBody">
+
+                    {% for product in products %}
+
+                    <tr class="product-table-row">
+
+                        <td>
+                            <div class="product-cell">
+
+                                <div class="product-thumbnail">
+                                    ☕
+                                </div>
+
+                                <div class="product-cell-info">
+                                    <strong>{{ product.name }}</strong>
+                                    <span>#SP{{ product.id }}</span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <strong class="product-price">
+                                {{ product.price|floatformat:0 }}đ
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="product-category">
+                                {{ product.category }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if product.is_active %}
+                                <span class="product-status status-active">
+                                    <i></i> Đang bán
+                                </span>
+                            {% else %}
+                                <span class="product-status status-inactive">
+                                    <i></i> Ngừng bán
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="product-action-buttons">
+
+                         <a href="{% url 'product_edit' product.pk %}"
+   class="action-edit"
+   title="Chỉnh sửa">
+    ✎
+</a>
+
+                                <a href=""
+                                   class="action-delete"
+                                   title="Xóa sản phẩm">
+                                    ×
+                                </a>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5">
+                            <div class="product-empty">
+                                <div>☕</div>
+                                <h3>Chưa có sản phẩm</h3>
+                                <p>Hãy thêm sản phẩm để bắt đầu quản lý cửa hàng.</p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="product-table-footer">
+            <span>Danh sách sản phẩm Góc Cafe</span>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("productSearch");
+    const rows = document.querySelectorAll(".product-table-row");
+
+    searchInput.addEventListener("input", function () {
+
+        const keyword = this.value.toLowerCase().trim();
+
+        rows.forEach(function (row) {
+
+            const content = row.textContent.toLowerCase();
+
+            row.style.display = content.includes(keyword) ? "" : "none";
+
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}

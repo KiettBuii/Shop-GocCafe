@@ -1,0 +1,594 @@
+
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Góc Cafe</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">☕</div>
+            <div>
+                <h2>Góc Cafe</h2>
+                <span>ADMINISTRATION</span>
+            </div>
+        </div>
+
+        <div class="nav-label">TỔNG QUAN</div>
+        <nav class="nav-menu">
+            <a href="{% url 'admin_dashboard' %}" class="nav-item active">
+                <span>▦</span> Dashboard
+            </a>
+        </nav>
+
+<div class="nav-label">QUẢN LÝ CỬA HÀNG</div>
+<nav class="nav-menu">
+    <a href="{% url 'dashboard_products' %}" class="nav-item">
+        <span>☕</span> Sản phẩm
+    </a>
+
+  <a href="#categories" class="nav-item">
+    <span>▤</span> Danh mục
+</a>
+
+    <a href="#orders" class="nav-item">
+        <span>🛒</span> Đơn hàng
+    </a>
+
+    <a href="#customers" class="nav-item">
+        <span>♙</span> Khách hàng
+    </a>
+
+    <a href="#inventory" class="nav-item">
+        <span>▣</span> Tồn kho
+    </a>
+</nav>
+
+<div class="nav-label">QUẢN LÝ QUÁN CAFE</div>
+<nav class="nav-menu">
+    <a href="{% url 'dashboard_tables' %}" class="nav-item">
+        <span>🪑</span> Quản lý bàn
+    </a>
+
+    <a href="{% url 'dashboard_table_orders' %}" class="nav-item">
+        <span>🧾</span> Đơn gọi món tại bàn
+    </a>
+
+</nav>
+
+        <div class="sidebar-bottom">
+            <a href="/" class="nav-item">
+                <span>↗</span> Xem website
+            </a>
+
+            <a href="{% url 'logout' %}" class="nav-item logout-link">
+                <span>⇥</span> Đăng xuất
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Góc Cafe / <strong>Dashboard</strong></div>
+                <h1>Tổng quan cửa hàng</h1>
+                <p>Chào mừng bạn quay trở lại trang quản trị Góc Cafe.</p>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <span>Quản trị viên</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Tổng sản phẩm</span>
+                    <div class="stat-icon brown">☕</div>
+                </div>
+                <h2>{{ total_products }}</h2>
+                <p>Sản phẩm trong cửa hàng</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Danh mục</span>
+                    <div class="stat-icon gold">▤</div>
+                </div>
+                <h2>{{ total_categories }}</h2>
+                <p>Danh mục sản phẩm</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Tổng đơn hàng</span>
+                    <div class="stat-icon green">🛒</div>
+                </div>
+                <h2>{{ total_orders }}</h2>
+                <p>Tất cả đơn hàng</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Khách hàng</span>
+                    <div class="stat-icon blue">♙</div>
+                </div>
+                <h2>{{ total_customers }}</h2>
+                <p>Tài khoản khách hàng</p>
+            </div>
+
+        </section>
+<!-- CATEGORIES -->
+<section class="content-card" id="categories">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">QUẢN LÝ SẢN PHẨM</span>
+            <h3>Danh mục sản phẩm</h3>
+        </div>
+
+        <span class="record-count">
+            {{ total_categories }} danh mục
+        </span>
+    </div>
+
+    <div class="category-grid">
+
+        {% for category in categories %}
+        <div class="category-card">
+
+            <div class="category-icon">
+                ☕
+            </div>
+
+            <div class="category-info">
+                <h4>{{ category.name }}</h4>
+
+                <p>
+                    {{ category.description|default:"Danh mục sản phẩm Góc Cafe" }}
+                </p>
+            </div>
+
+            <div class="category-footer">
+                <span>
+                    {{ category.products.count }} sản phẩm
+                </span>
+
+                <a href="{% url 'dashboard_products' %}">
+                    Xem sản phẩm →
+                </a>
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty">
+            Chưa có danh mục nào.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+<!-- CAFE TABLE MANAGEMENT -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Tổng số bàn</span>
+            <div class="stat-icon brown">🪑</div>
+        </div>
+        <h2>{{ total_tables }}</h2>
+        <p>Bàn đang hoạt động</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Bàn trống</span>
+            <div class="stat-icon green">✓</div>
+        </div>
+        <h2>{{ available_tables }}</h2>
+        <p>Sẵn sàng phục vụ</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Bàn có khách</span>
+            <div class="stat-icon blue">♙</div>
+        </div>
+        <h2>{{ occupied_tables }}</h2>
+        <p>Đang có khách gọi món</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Đơn chờ xác nhận</span>
+            <div class="stat-icon gold">🧾</div>
+        </div>
+        <h2>{{ pending_table_orders }}</h2>
+        <p>Đơn gọi món tại bàn</p>
+    </div>
+
+</section>
+
+<!-- TABLE QUICK ACTIONS -->
+<section class="content-card">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">QUẢN LÝ CAFE</span>
+            <h3>Quản lý bàn và mã QR</h3>
+        </div>
+    </div>
+
+    <div class="table-actions">
+        <a href="{% url 'dashboard_tables' %}" class="add-product-btn">
+            🪑 Quản lý bàn
+        </a>
+
+        <a href="{% url 'dashboard_table_add' %}" class="add-product-btn">
+            + Thêm bàn mới
+        </a>
+
+        <a href="{% url 'dashboard_table_orders' %}" class="add-product-btn">
+            🧾 Xem đơn gọi món
+        </a>
+    </div>
+</section>
+
+        <!-- REVENUE AND ORDER STATUS -->
+        <section class="overview-grid">
+
+            <div class="overview-card revenue-card">
+                <div class="overview-heading">
+                    <div>
+                        <span class="eyebrow">DOANH THU</span>
+                        <h3>Doanh thu đã hoàn thành</h3>
+                    </div>
+                    <div class="overview-icon">₫</div>
+                </div>
+
+                <div class="revenue-number">
+                    {{ revenue|floatformat:0 }} <span>đ</span>
+                </div>
+                <p>Tổng tiền từ các đơn hàng đã giao thành công</p>
+            </div>
+
+            <div class="overview-card order-summary">
+                <span class="eyebrow">TÌNH TRẠNG ĐƠN HÀNG</span>
+
+                <div class="summary-row">
+                    <span><i class="dot orange"></i> Chờ xác nhận</span>
+                    <strong>{{ pending_orders }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span><i class="dot green"></i> Đã hoàn thành</span>
+                    <strong>{{ completed_orders }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span><i class="dot brown-dot"></i> Tổng đơn hàng</span>
+                    <strong>{{ total_orders }}</strong>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RECENT ORDERS -->
+
+<!-- RECENT TABLE ORDERS -->
+<section class="content-card">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">GỌI MÓN BẰNG QR</span>
+            <h3>Đơn gọi món tại bàn gần đây</h3>
+        </div>
+
+        <a href="{% url 'dashboard_table_orders' %}">
+            Xem tất cả →
+        </a>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Bàn</th>
+                    <th>Món đã gọi</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in recent_table_orders %}
+                <tr>
+                    <td class="order-code">
+                        {{ order.order_code }}
+                    </td>
+
+                    <td>
+                        {% if order.table %}
+                            Bàn {{ order.table.table_number }}
+                        {% else %}
+                            Không xác định
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% for item in order.items.all %}
+                            {{ item.product_name }} × {{ item.quantity }}
+                            {% if not forloop.last %}<br>{% endif %}
+                        {% endfor %}
+                    </td>
+
+                    <td class="money">
+                        {{ order.total_amount|floatformat:0 }} đ
+                    </td>
+
+                    <td>
+                        {% if order.status == "pending" %}
+                            <span class="status pending">Chờ xác nhận</span>
+                        {% elif order.status == "confirmed" %}
+                            <span class="status confirmed">Đã xác nhận</span>
+                        {% elif order.status == "preparing" %}
+                            <span class="status shipping">Đang chuẩn bị</span>
+                        {% elif order.status == "served" %}
+                            <span class="status completed">Đã phục vụ</span>
+                        {% elif order.status == "completed" %}
+                            <span class="status completed">Hoàn thành</span>
+                        {% elif order.status == "cancelled" %}
+                            <span class="status cancelled">Đã hủy</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        Chưa có đơn gọi món tại bàn.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+        <section class="content-card" id="orders">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">HOẠT ĐỘNG CỬA HÀNG</span>
+                    <h3>Đơn hàng gần đây</h3>
+                </div>
+                <span class="record-count">{{ total_orders }} đơn hàng</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã đơn hàng</th>
+                            <th>Khách hàng</th>
+                            <th>Ngày đặt</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for order in recent_orders %}
+                        <tr>
+                            <td class="order-code">{{ order.order_code }}</td>
+                          <td>
+    {% if order.user %}
+        {{ order.user.username }}
+    {% else %}
+        Khách tại bàn
+    {% endif %}
+</td>
+                            <td>{{ order.order_date|date:"d/m/Y H:i" }}</td>
+                            <td class="money">
+                                {{ order.total_amount|floatformat:0 }} đ
+                            </td>
+                            <td>
+                                {% if order.status == "pending" %}
+                                    <span class="status pending">Chờ xác nhận</span>
+                                {% elif order.status == "confirmed" %}
+                                    <span class="status confirmed">Đã xác nhận</span>
+                                {% elif order.status == "shipping" %}
+                                    <span class="status shipping">Đang giao</span>
+                                {% elif order.status == "completed" %}
+                                    <span class="status completed">Đã giao</span>
+                                {% elif order.status == "cancelled" %}
+                                    <span class="status cancelled">Đã hủy</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="empty">
+                                Chưa có đơn hàng nào.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PRODUCTS AND CUSTOMERS -->
+        <section class="bottom-grid">
+
+            <div class="content-card" id="products">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">KHO HÀNG</span>
+                        <h3>Sản phẩm mới nhất</h3>
+                    </div>
+                   <a href="{% url 'dashboard_products' %}">
+    Xem tất cả sản phẩm →
+</a>
+
+
+        <a href="{% url 'dashboard_product_add' %}"
+           class="add-product-btn">
+            + Thêm sản phẩm
+        </a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Giá bán</th>
+                                <th>Kho</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for product in recent_products %}
+                            <tr>
+                                <td>
+                                    <strong class="product-name">
+                                        {{ product.name }}
+                                    </strong>
+                                    <small class="product-code">
+                                        {{ product.product_id }}
+                                    </small>
+                                </td>
+                                <td>{{ product.category.name }}</td>
+                                <td class="money">
+                                    {{ product.price|floatformat:0 }} đ
+                                </td>
+                                <td>
+                                    {% if product.quantity <= 5 %}
+                                        <span class="stock low">
+                                            {{ product.quantity }} còn
+                                        </span>
+                                    {% else %}
+                                        <span class="stock normal">
+                                            {{ product.quantity }} còn
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="empty">
+                                    Chưa có sản phẩm.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card" id="customers">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">THÀNH VIÊN</span>
+                        <h3>Khách hàng mới</h3>
+                    </div>
+                </div>
+
+                <div class="customer-list">
+                    {% for customer in recent_customers %}
+                    <div class="customer-item">
+                        <div class="customer-avatar">
+                            {{ customer.username|first|upper }}
+                        </div>
+
+                        <div class="customer-detail">
+                            <strong>{{ customer.username }}</strong>
+                            <span>{{ customer.email|default:"Chưa có email" }}</span>
+                        </div>
+
+                        <small>
+                            {{ customer.date_joined|date:"d/m/Y" }}
+                        </small>
+                    </div>
+                    {% empty %}
+                    <div class="empty">Chưa có khách hàng.</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </section>
+
+        <!-- LOW STOCK -->
+        <section class="content-card" id="inventory">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">KIỂM SOÁT KHO</span>
+                    <h3>Sản phẩm sắp hết hàng</h3>
+                </div>
+                <span class="warning-label">Cần kiểm tra</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã sản phẩm</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Danh mục</th>
+                            <th>Số lượng còn lại</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for product in low_stock_products %}
+                        <tr>
+                            <td>{{ product.product_id }}</td>
+                            <td class="table-name">{{ product.name }}</td>
+                            <td>{{ product.category.name }}</td>
+                            <td>
+                                <span class="stock low">
+                                    {{ product.quantity }} sản phẩm
+                                </span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="empty">
+                                Không có sản phẩm sắp hết hàng.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 Góc Cafe · Hệ thống quản trị cửa hàng
+        </footer>
+
+    </main>
+</div>
+</body>
+

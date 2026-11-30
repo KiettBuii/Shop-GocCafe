@@ -1,0 +1,73 @@
+
+{% load static %}
+
+
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Góc Cafe{% endblock %}</title>
+
+    <!-- CSS chung -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- CSS riêng của từng trang -->
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo">
+            <h2>☕ Góc Cafe</h2>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'services' %}">Service</a></li>
+                <li><a href="{% url 'menu' %}">Menu</a></li>
+                <li><a href="{% url 'about' %}">About</a></li>
+                {% if request.user.is_authenticated %}
+                    <li><a href="{% url 'profile' %}">Hồ sơ</a></li>
+
+                    <li>
+                        <form action="{% url 'logout' %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="nav-logout">
+                                Đăng xuất
+                            </button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Đăng nhập</a></li>
+                    <li><a href="{% url 'register' %}">Đăng ký</a></li>
+                {% endif %}
+                {% if request.user.is_authenticated and request.user.is_staff %}
+    <a href="{% url 'admin_dashboard' %}" class="admin-return-btn">
+        <span>⚙</span>
+        Quản trị
+    </a>
+{% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTENT -->
+    <main>
+        {% block body_block %}
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Góc Cafe. Tất cả các quyền được bảo lưu.</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+

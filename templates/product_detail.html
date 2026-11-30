@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Chi tiết sản phẩm | Góc Cafe{% endblock %}
+
+{% block body_block %}
+
+<section class="product-detail-page">
+    <div class="detail-container">
+
+        <!-- Đường dẫn -->
+        <div class="detail-breadcrumb">
+            <a href="{% url 'index' %}">Trang chủ</a>
+            <span>/</span>
+            <a href="{% url 'menu' %}">Thực đơn</a>
+            <span>/</span>
+            <span>{{ product.name }}</span>
+        </div>
+
+        <!-- Chi tiết sản phẩm -->
+        <div class="detail-card">
+
+            <!-- Hình ảnh -->
+            <div class="detail-image">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}"
+                         alt="{{ product.name }}">
+                {% else %}
+                    <div class="no-image">
+                        <span>☕</span>
+                        <p>Chưa có hình ảnh sản phẩm</p>
+                    </div>
+                {% endif %}
+
+                <div class="image-label">GÓC CAFE</div>
+            </div>
+
+            <!-- Thông tin -->
+            <div class="detail-info">
+
+                <span class="detail-tag">☕ SẢN PHẨM CỦA GÓC CAFE</span>
+
+                <h1>{{ product.name }}</h1>
+
+                <div class="detail-rating">
+                    <span>★★★★★</span>
+                    <small>Thức uống được yêu thích</small>
+                </div>
+
+                <div class="detail-divider"></div>
+
+                <div class="detail-price">
+                    {{ product.price|floatformat:0 }} VNĐ
+                </div>
+
+                <div class="detail-description">
+                    <h3>Thông tin sản phẩm</h3>
+
+                    <p>
+                        {{ product.description|default:"Thức uống thơm ngon, được chuẩn bị từ những nguyên liệu chất lượng tại Góc Cafe." }}
+                    </p>
+                </div>
+
+                <div class="detail-meta">
+                    <div>
+                        <span>Danh mục</span>
+                        <strong>{{ product.category.name|default:"Chưa phân loại" }}</strong>
+                    </div>
+
+                    {% if product.brand %}
+                    <div>
+                        <span>Thương hiệu</span>
+                        <strong>{{ product.brand }}</strong>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="detail-actions">
+                    <a href="{% url 'menu' %}" class="btn-back-menu">
+                        ← Quay lại thực đơn
+                    </a>
+                </div>
+
+                <p class="detail-note">
+                    Cảm ơn bạn đã lựa chọn Góc Cafe!
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Quản trị | Góc Cafe{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">☕</div>
+            <div>
+                <h2>Góc Cafe</h2>
+                <span>ADMINISTRATION</span>
+            </div>
+        </div>
+
+        <div class="nav-label">TỔNG QUAN</div>
+        <nav class="nav-menu">
+            <a href="{% url 'admin_dashboard' %}" class="nav-item">
+                <span>▦</span> Dashboard
+            </a>
+        </nav>
+
+        <div class="nav-label">QUẢN LÝ CỬA HÀNG</div>
+        <nav class="nav-menu">
+            <a href="{% url 'dashboard_products' %}" class="nav-item">
+                <span>☕</span> Sản phẩm
+            </a>
+            <a href="{% url 'dashboard_tables' %}" class="nav-item">
+                <span>🪑</span> Quản lý bàn
+            </a>
+            <a href="{% url 'online_orders' %}">
+    Đơn mua
+</a>
+            <a href="{% url 'dashboard_table_orders' %}" class="nav-item">
+                <span>🧾</span> Đơn gọi món
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="/" class="nav-item">
+                <span>↗</span> Xem website
+            </a>
+            <a href="{% url 'logout' %}" class="nav-item logout-link">
+                <span>⇥</span> Đăng xuất
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">
+                    Góc Cafe / <strong>{% block breadcrumb %}Quản lý{% endblock %}</strong>
+                </div>
+                <h1>{% block heading %}Quản lý cửa hàng{% endblock %}</h1>
+                <p>{% block subtitle %}Hệ thống quản trị Góc Cafe{% endblock %}</p>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <span>Quản trị viên</span>
+                </div>
+            </div>
+        </header>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="dashboard-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+
+        <footer class="dashboard-footer">
+            © 2026 Góc Cafe · Hệ thống quản trị cửa hàng
+        </footer>
+    </main>
+</div>
+</body>
+

@@ -1,0 +1,257 @@
+
+{% extends "dashboard/base.html" %}
+
+{% block title %}Hóa đơn | Góc Cafe{% endblock %}
+{% block breadcrumb %}Góc Cafe / Hóa đơn{% endblock %}
+{% block heading %}Chi tiết hóa đơn{% endblock %}
+{% block subtitle %}Thông tin chi tiết đơn hàng online{% endblock %}
+
+{% block content %}
+
+<style>
+    .bill-container {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+        border-radius: 18px;
+        border: 1px solid #eee5dc;
+        color: #4b2e20;
+    }
+
+    .bill-header {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        border-bottom: 2px dashed #e8ddd1;
+        padding-bottom: 25px;
+        margin-bottom: 25px;
+    }
+
+    .bill-brand h2 {
+        margin: 0;
+        font-family: Georgia, serif;
+        color: #4b2e20;
+    }
+
+    .bill-brand p {
+        color: #967b65;
+        margin-top: 8px;
+    }
+
+    .bill-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .bill-info div {
+        background: #faf7f3;
+        padding: 15px;
+        border-radius: 10px;
+    }
+
+    .bill-info small {
+        display: block;
+        color: #927c69;
+        margin-bottom: 6px;
+    }
+
+    .bill-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    .bill-table th {
+        text-align: left;
+        background: #f8f5f1;
+        padding: 13px;
+        font-size: 12px;
+    }
+
+    .bill-table td {
+        padding: 14px 13px;
+        border-bottom: 1px solid #eee5dc;
+    }
+
+    .bill-total {
+        text-align: right;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 2px dashed #e8ddd1;
+    }
+
+    .bill-total h2 {
+        color: #a66b2b;
+        margin-top: 10px;
+    }
+
+    .bill-actions {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .bill-btn {
+        border: none;
+        padding: 11px 18px;
+        border-radius: 9px;
+        text-decoration: none;
+        cursor: pointer;
+        background: #4b2e20;
+        color: white;
+    }
+
+    .bill-btn:hover {
+        opacity: .85;
+        color: white;
+    }
+
+    @media print {
+        .bill-actions,
+        .sidebar,
+        nav {
+            display: none !important;
+        }
+
+        .bill-container {
+            border: none;
+            box-shadow: none;
+        }
+    }
+</style>
+
+<div class="bill-actions">
+
+    <a href="{% url 'dashboard_online_orders' %}"
+       class="bill-btn">
+        ← Quay lại đơn hàng
+    </a>
+
+    <button onclick="window.print()"
+            class="bill-btn">
+        In hóa đơn
+    </button>
+
+</div>
+
+<div class="bill-container">
+
+    <div class="bill-header">
+
+        <div class="bill-brand">
+            <h2>☕ Góc Cafe</h2>
+            <p>Hóa đơn mua hàng trực tuyến</p>
+        </div>
+
+        <div style="text-align:right">
+            <strong>Mã hóa đơn</strong>
+            <h3>{{ order.order_code }}</h3>
+        </div>
+
+    </div>
+
+    <div class="bill-info">
+
+        <div>
+            <small>Khách hàng</small>
+
+            <strong>
+                {% if order.user %}
+                    {{ order.user.username }}
+                {% else %}
+                    Khách hàng
+                {% endif %}
+            </strong>
+        </div>
+
+        <div>
+            <small>Ngày đặt hàng</small>
+            <strong>{{ order.order_date|date:"d/m/Y H:i" }}</strong>
+        </div>
+
+        <div>
+            <small>Loại đơn</small>
+            <strong>Đặt hàng trực tuyến</strong>
+        </div>
+
+        <div>
+            <small>Trạng thái</small>
+            <strong>{{ order.get_status_display }}</strong>
+        </div>
+
+    </div>
+
+    <h3>Chi tiết sản phẩm</h3>
+
+    <table class="bill-table">
+
+        <thead>
+            <tr>
+                <th>SẢN PHẨM</th>
+                <th>ĐƠN GIÁ</th>
+                <th>SỐ LƯỢNG</th>
+                <th>THÀNH TIỀN</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for item in items %}
+
+            <tr>
+                <td>{{ item.product_name }}</td>
+
+                <td>
+                    {{ item.price|floatformat:0 }} đ
+                </td>
+
+                <td>{{ item.quantity }}</td>
+
+                <td>
+                    {{ item.subtotal|floatformat:0 }} đ
+                </td>
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% if order.note %}
+        <div style="margin-top:20px">
+            <strong>Ghi chú:</strong> {{ order.note }}
+        </div>
+    {% endif %}
+
+    <div class="bill-total">
+
+        <p>Số lượng sản phẩm: {{ items|length }}</p>
+
+        <h3>Tổng thanh toán</h3>
+
+        <h2>
+            {{ order.total_amount|floatformat:0 }} đ
+        </h2>
+
+        <p>
+            {% if order.is_paid %}
+                Đã thanh toán
+            {% else %}
+                Chưa thanh toán
+            {% endif %}
+        </p>
+
+    </div>
+
+    <div style="text-align:center; margin-top:35px; color:#927c69">
+        Cảm ơn bạn đã mua hàng tại Góc Cafe!
+    </div>
+
+</div>
+
+{% endblock %}

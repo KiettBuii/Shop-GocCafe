@@ -1,0 +1,56 @@
+
+{% extends "dashboard/base.html" %}
+
+{% block title %}Thêm bàn | Góc Cafe{% endblock %}
+{% block breadcrumb %}Quản lý bàn / Thêm bàn{% endblock %}
+{% block heading %}Thêm bàn mới{% endblock %}
+{% block subtitle %}Tạo bàn mới và mã QR riêng cho bàn{% endblock %}
+
+{% block content %}
+
+<section class="content-card">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">THÔNG TIN BÀN</span>
+            <h3>Nhập thông tin bàn Cafe</h3>
+        </div>
+    </div>
+
+    <form method="POST" class="dashboard-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="table_number">Mã bàn *</label>
+            <input
+                type="text"
+                id="table_number"
+                name="table_number"
+                placeholder="Ví dụ: B01, B02, B03"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="name">Tên bàn</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Ví dụ: Bàn cạnh cửa sổ"
+            >
+        </div>
+
+        <div class="table-actions">
+            <button type="submit" class="add-product-btn">
+                + Tạo bàn
+            </button>
+
+            <a href="{% url 'dashboard_tables' %}"
+               class="btn-table">
+                Quay lại
+            </a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

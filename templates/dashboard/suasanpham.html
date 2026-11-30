@@ -1,0 +1,119 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Chỉnh sửa sản phẩm | Góc Cafe{% endblock %}
+{% block breadcrumb %}Sản phẩm / Chỉnh sửa{% endblock %}
+{% block heading %}Chỉnh sửa sản phẩm{% endblock %}
+{% block subtitle %}Cập nhật thông tin sản phẩm{% endblock %}
+
+{% block content %}
+
+<div class="product-edit-card">
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Mã sản phẩm -->
+        <div class="form-group">
+            <label>Mã sản phẩm</label>
+            <input type="text"
+                   name="product_id"
+                   value="{{ product.product_id }}"
+                   required>
+        </div>
+
+        <!-- Tên sản phẩm -->
+        <div class="form-group">
+            <label>Tên sản phẩm</label>
+            <input type="text"
+                   name="name"
+                   value="{{ product.name }}"
+                   required>
+        </div>
+
+        <!-- Thương hiệu -->
+        <div class="form-group">
+            <label>Thương hiệu</label>
+            <input type="text"
+                   name="brand"
+                   value="{{ product.brand }}">
+        </div>
+
+        <!-- Danh mục -->
+        <div class="form-group">
+            <label>Danh mục</label>
+            <select name="category" required>
+                {% for category in categories %}
+                    <option value="{{ category.pk }}"
+                        {% if product.category_id == category.pk %}
+                            selected
+                        {% endif %}>
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Giá -->
+        <div class="form-group">
+            <label>Giá sản phẩm</label>
+            <input type="number"
+                   name="price"
+                   value="{{ product.price }}"
+                   min="0"
+                   required>
+        </div>
+
+        <!-- Số lượng -->
+        <div class="form-group">
+            <label>Số lượng</label>
+            <input type="number"
+                   name="quantity"
+                   value="{{ product.quantity }}"
+                   min="0"
+                   required>
+        </div>
+
+        <!-- Mô tả -->
+        <div class="form-group">
+            <label>Mô tả sản phẩm</label>
+            <textarea name="description"
+                      rows="5">{{ product.description }}</textarea>
+        </div>
+
+        <!-- Ảnh -->
+        <div class="form-group">
+            <label>Ảnh sản phẩm</label>
+
+            {% if product.image %}
+                <div class="current-image">
+                    <img src="{{ product.image.url }}"
+                         width="150"
+                         alt="{{ product.name }}">
+                </div>
+            {% endif %}
+
+            <input type="file"
+                   name="image"
+                   accept="image/*">
+        </div>
+
+        <!-- Nút -->
+        <div class="form-actions">
+
+            <a href="{% url 'dashboard_products' %}"
+               class="btn-cancel">
+                Quay lại
+            </a>
+
+            <button type="submit"
+                    class="btn-save">
+                Lưu thay đổi
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

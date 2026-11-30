@@ -1,0 +1,64 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Đơn hàng online | Góc Cafe{% endblock %}
+{% block breadcrumb %}Đơn hàng online{% endblock %}
+{% block heading %}Quản lý đơn hàng online{% endblock %}
+{% block subtitle %}Theo dõi các đơn hàng khách đặt trực tuyến{% endblock %}
+
+{% block content %}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Tổng đơn hàng</h3>
+        <p>{{ total_orders }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Đơn chờ xử lý</h3>
+        <p>{{ pending_count }}</p>
+    </div>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Chi tiết</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.order_code }}</td>
+                <td>
+                    {% if order.user %}
+                        {{ order.user.username }}
+                    {% else %}
+                        Khách hàng
+                    {% endif %}
+                </td>
+                <td>{{ order.order_date|date:"d/m/Y H:i" }}</td>
+                <td>{{ order.total_amount|floatformat:0 }}đ</td>
+                <td>{{ order.get_status_display }}</td>
+                <td>
+                    <a href="{% url 'order_detail' order.pk %}">
+                        Xem hóa đơn
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Chưa có đơn hàng online nào.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

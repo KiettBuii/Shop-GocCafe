@@ -1,0 +1,72 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Thêm sản phẩm | Góc Cafe{% endblock %}
+{% block breadcrumb %}Góc Cafe / Sản phẩm / Thêm mới{% endblock %}
+{% block heading %}Thêm sản phẩm{% endblock %}
+{% block subtitle %}Thêm sản phẩm mới vào cửa hàng{% endblock %}
+
+{% block content %}
+<div class="product-form-card">
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Mã sản phẩm</label>
+            <input type="text" name="product_id" required>
+        </div>
+
+        <div class="form-group">
+            <label>Tên sản phẩm</label>
+            <input type="text" name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Thương hiệu</label>
+            <input type="text" name="brand">
+        </div>
+
+        <div class="form-group">
+            <label>Giá bán</label>
+            <input type="number" name="price" min="0" step="1000" required>
+        </div>
+
+        <div class="form-group">
+            <label>Số lượng</label>
+            <input type="number" name="quantity" min="0" required>
+        </div>
+
+        <div class="form-group">
+            <label>Danh mục</label>
+            <select name="category" required>
+                {% for category in categories %}
+                    <option value="{{ category.pk }}">
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Hình ảnh</label>
+            <input type="file" name="image" accept="image/*">
+        </div>
+
+        <div class="form-group">
+            <label>Mô tả</label>
+            <textarea name="description" rows="4"></textarea>
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'dashboard_products' %}" class="btn-cancel">
+                Hủy
+            </a>
+
+            <button type="submit" class="btn-save">
+                Lưu sản phẩm
+            </button>
+        </div>
+
+    </form>
+</div>
+{% endblock %}
